@@ -5,13 +5,11 @@
 -- Enable true color support (recommended for modern themes)
 vim.opt.termguicolors = true
 
-
 -- LazyVim picker to use.
 -- Can be one of: telescope, fzf
 -- Leave it to "auto" to automatically use the picker
 -- enabled with `:LazyExtras`
 vim.g.lazyvim_picker = "auto"
-
 
 -- LazyVim completion engine to use.
 -- Can be one of: nvim-cmp, blink.cmp
@@ -23,13 +21,15 @@ vim.g.lazyvim_cmp = "auto"
 -- use that instead of inline suggestions
 vim.g.ai_cmp = true
 
-
 -- LazyVim root dir detection
 -- Each entry can be:
 -- * the name of a detector function like `lsp` or `cwd`
 -- * a pattern or array of patterns like `.git` or `lua`.
 -- * a function with signature `function(buf) -> string|string[]`
 vim.g.root_spec = { "lsp", { ".git", "lua" }, "cwd" }
+
+-- Enable Line-wrap
+vim.opt.wrap = true
 
 
 -- Vertical guideline length

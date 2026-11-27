@@ -1,6 +1,6 @@
 # Tmux <img alt="Tmux" src="../assets/tmux.svg" height="28">
 
-> To know the basics of using Tmux, refer [**my blogpost**](https://datkumar.hashnode.dev/tmux-a-multiverse-of-terminals)
+> To learn the basics of using Tmux, refer [**my blogpost on HashNode**](https://datkumar.hashnode.dev/tmux-a-multiverse-of-terminals)
 
 ## Installation
 
@@ -17,7 +17,6 @@ If `tmux` isn't found, refer their [Installation page](https://github.com/tmux/t
 - When it comes to user configuration, Tmux looks for the `.tmux.conf` file within either of the `~` or `$XDG_CONFIG_HOME/tmux` directories. Create the config file at one of these location if none exists
 
 - You should also set up [tpm](https://github.com/tmux-plugins/tpm) to manage various plugins you might want to add to tmux that enhance the default experience such as:
-
   - [tmux-sensible](https://github.com/tmux-plugins/tmux-sensible): A helpful set of values initialized for tmux options
   - [tmux-resurrect](https://github.com/tmux-plugins/tmux-resurrect): Save tmux sessions to disk. Then restore them after system reboot (Tmux doesn’t persist sessions across system shutdowns by default)
   - [tmux-continuum](https://github.com/tmux-plugins/tmux-continuum): Automate the saving and restoring of sessions from disk

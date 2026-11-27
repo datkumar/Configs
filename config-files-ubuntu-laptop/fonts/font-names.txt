@@ -7,3 +7,4 @@ NerdFontsSymbolsOnly
 Geist
 0xProto_2_500
 CascadiaCode-2407.24
+JetBrainsMono

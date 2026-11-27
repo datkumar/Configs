@@ -1,7 +1,7 @@
 * {
     /* `otf-font-awesome` is required to be installed for icons */
-    font-family: Jetbrains Mono, Symbols Nerd Font, monospace;
-    font-size: 11px;
+    font-family: "Jetbrains Mono", "Symbols Nerd Font", monospace;
+    font-size: 12px;
     font-weight: 700;
 }
 
@@ -138,7 +138,6 @@ button:hover {
 
 #clock {
     color: #6bfff3;
-    font-family: Geist Mono, Symbols Nerd Font, monospace;
     font-size: 13px;
 }
 
@@ -241,7 +240,11 @@ label:focus {
     color: orange;
 }
 
+
+
 #custom-media {
+    /* Font support for displaying Devnagiri text in Media Title */
+    font-family: "JetBrains Mono", "Noto Sans Devanagari", "Symbols Nerd Font", monospace;
     /* background-color: #66cc99; */
     /* color: #2a5c45; */
     /* min-width: 100px; */

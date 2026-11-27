@@ -1,0 +1,13 @@
+[enabled]  danielrichter2007-ubuntu-grub-customizer-noble.sources
+[enabled]  extrepo_librewolf.sources
+[enabled]  font-manager-ubuntu-staging-noble.sources
+[enabled]  google-chrome.sources
+[disabled] julians-package-repo.list.disabled
+[disabled] mongodb-org-8.0.list.disabled
+[enabled]  o2sh-ubuntu-onefetch-noble.sources
+[enabled]  pgadmin4.list
+[enabled]  pgdg.sources
+[enabled]  ubuntu.sources
+[enabled]  vscode.sources
+[disabled] wezterm.list.disabled
+[enabled]  zhangsongcui3371-ubuntu-fastfetch-noble.sources

@@ -9,7 +9,7 @@ Refer below TechHut video:
 ### DNF
 
 - `dnf` is the package manager for Fedora. On a fresh install, DNF might seem slow
-- Edit options in the `/etc/dnf/dnf.conf` file to make it faster. You can refer my DNF configin the `dnf.conf` file as well as the [DNF Configuration docs](https://dnf.readthedocs.io/en/latest/conf_ref.html) to see all available options
+- Edit options in the `/etc/dnf/dnf.conf` file to make it faster. You can refer my DNF config in the `dnf.conf` file from the backed-up folder as well as the [DNF Configuration docs](https://dnf.readthedocs.io/en/latest/conf_ref.html) to see all available options
 
 ### RPM Fusion
 
@@ -141,8 +141,11 @@ flatpak uninstall package1
 ```sh
 sudo dnf up --best --refresh -y
 sudo dnf install -y \
-  wget curl git zsh tmux gcc-c++ clang clang-tools-extra make cmake zip unzip pkg-config \
-  fzf fd-find bat jq eza ripgrep zoxide lua lua-devel neovim python3-neovim \
+  wget curl git zsh tmux python3 \
+  gcc-c++ clang clang-tools-extra make cmake zip unzip \
+  pkg-config bzip2-devel zlib-devel libicu-devel boost-devel \
+  fzf fd-find bat jq eza ripgrep zoxide lua lua-devel \
+  libbz2-dev libz-dev libicu-dev neovim \
   openssl openssl-devel gnome-keyring seahorse testdisk \
   fastfetch btop htop hwinfo info xxd nmap ddcutil dmidecode piper \
   pdftk texlive-scheme-full texlive-chktex texstudio \

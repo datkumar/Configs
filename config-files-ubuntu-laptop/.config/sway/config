@@ -22,8 +22,8 @@ set $down j
 set $up k
 set $right l
 #
-# Screen lock command:
-set $screen_lock swaylock -f -i ~/Pictures/Wallpaper/vim.png
+# Screen Lock command and Wallpaper
+set $screen_lock swaylock -f -i ~/Pictures/Wallpaper/inception-totem.jpg
 #
 # Preferred terminal emulator
 set $term wezterm
@@ -72,7 +72,7 @@ workspace_auto_back_and_forth yes
 # Wallpaper (* means apply to all monitors)
 output * bg ~/Pictures/Wallpaper/berserk-rest.jpg fill
 
-# Laptop screen (eDP-1): p2lace at Bottom
+# Laptop screen (eDP-1): place at Bottom
 output eDP-1 
 {
     mode 1920x1080@60Hz
@@ -172,7 +172,10 @@ bindsym XF86MonBrightnessDown exec brightnessctl -d amdgpu_bl1 set 10%-
 # Take Screenshot and copy it to Clipboard (grim + slurp + wl-clipboard)
 bindsym Print exec grim -g "$(slurp)" - | wl-copy
 
-# NOTIFICATIONS:
+
+# -----------------------------------------
+# NOTIFICATIONS
+# -----------------------------------------
 # Toggle Notification panel
 bindsym $mod+n exec swaync-client -t
 # Dismiss all notifications
@@ -205,8 +208,10 @@ bindsym $mod+Shift+Up move up
 bindsym $mod+Shift+Right move right
 
 
-# WORKSPACES:
-#
+
+# -----------------------------------------
+# WORKSPACES
+# -----------------------------------------
 # Cycle through workspaces
 bindsym $mod+Tab workspace next
 bindsym $mod+Shift+Tab workspace prev
@@ -314,17 +319,17 @@ exec_always ~/scripts/night-light-startup.sh
 # STARTUP APPS
 # -----------------------------------------
 # Launch all apps without specifying workspace (open in current workspace).
-exec firefox
-exec nautilus /home/kumar/Desktop/GRE-TOEFL
-exec xdg-open /home/kumar/Desktop/GRE-TOEFL/Manhattan-Prep-5lb-Book-of-GRE-Practice-Problems.pdf
 # exec runs once on startup and exec_always is similar but runs on every config reload too
+exec firefox
+#exec nautilus /home/kumar/Desktop/GRE-TOEFL
+#exec xdg-open /home/kumar/Desktop/GRE-TOEFL/Manhattan-Prep-5lb-Book-of-GRE-Practice-Problems.pdf
 
 # Use 'assign' to move specific application windows to a predefined workspace
 # as soon as they are created. This is resilient to slow-loading apps.
 # 1: Firefox
-assign [app_id="firefox"] 1
+#assign [app_id="firefox"] 1
 # 2: GRE - PDF, File Explorer
-assign [app_id="org.gnome.Nautilus"] 4
-assign [app_id="evince"] 4
+#assign [app_id="org.gnome.Nautilus"] 4
+#assign [app_id="evince"] 4
 
 

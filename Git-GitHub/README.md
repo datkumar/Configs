@@ -22,7 +22,7 @@ Referring the [First-Time Git Setup](https://git-scm.com/book/en/v2/Getting-Star
 
 - To verify, you can view your global git config as: `git config list --global`. Your global git config is stored in `~/.gitconfig` file
 
-You can also refer my git config in the `.gitconfig` file
+You can also refer my git configuration in the `.gitconfig` file from the backed-up folder
 
 ### More about Git config
 
@@ -62,7 +62,6 @@ In total there are 4 levels where the Git config can be stored. For the same var
   ```
 
   Your keys would be saved in the `~/.ssh/` folder and the pair would be named like:
-
   - `keyname` for private key
   - `keyname.pub` for the public key
 

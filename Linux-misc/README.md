@@ -66,7 +66,7 @@ View your set DNS settings: `resolvectl status`
   lsblk -o NAME,TYPE,FSTYPE,FSVER,SIZE,FSUSED,LABEL,UUID,MOUNTPOINT
   ```
 
-- The format for each entry as below. You can refer my `fstab` file too
+- The format for each entry as below. You can refer my `fstab` file too from the backed-up folder
 
   ```txt
   HardwareID  MountPointDirectory  FileSystem  MountOptions  dump  fsck

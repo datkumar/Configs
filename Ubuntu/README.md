@@ -4,8 +4,8 @@ First, update existing packages:
 
 ```sh
 # Update apt and snap packages
-sudo apt update && sudo apt upgrade -y
 sudo snap refresh
+sudo apt update && sudo apt upgrade -y
 
 # If Flatpaks installed, update them
 flatpak update
@@ -20,8 +20,8 @@ sudo add-apt-repository universe
 sudo apt update && sudo apt upgrade -y
 sudo apt install -y \
   wget curl git zsh tmux cmake make zip unzip pkg-config \
-  build-essential clang clang-tools clang-format clang-tidy \
-  fzf fd-find bat jq eza ripgrep zoxide lua5.4 liblua5.4-dev neovim \
+  build-essential clang clang-tools clang-format clang-tidy libboost-all-dev \
+  fzf fd-find bat jq eza ripgrep zoxide lua5.4 liblua5.4-dev neovim ffmpeg cheese \
   libfuse2 libssl-dev gnome-keyring seahorse testdisk \
   btop htop hwinfo info xxd net-tools nmap ddcutil dmidecode piper \
   texlive-full chktex texstudio scdoc \
@@ -32,9 +32,7 @@ sudo apt install -y \
 
 A [PPA](https://launchpad.net/ubuntu/+ppas) (Personal Package Archive) is a repository hosted on Launchpad (Ubuntu’s platform) where developers or contributors can publish software packages. They are used for getting newer versions of software or software not in official Ubuntu repos.
 
-**My PPA list**:
-
-<!-- [fastfetch](https://github.com/fastfetch-cli/fastfetch), [onefetch](https://github.com/o2sh/onefetch/wiki/Installation), [font-manager](https://github.com/FontManager/font-manager), [grub-customizer](https://launchpad.net/~danielrichter2007/+archive/ubuntu/grub-customizer), [OBS](https://obsproject.com/download) -->
+**My PPA list**: [fastfetch](https://github.com/fastfetch-cli/fastfetch), [onefetch](https://github.com/o2sh/onefetch/wiki/Installation), [font-manager](https://github.com/FontManager/font-manager), [grub-customizer](https://launchpad.net/~danielrichter2007/+archive/ubuntu/grub-customizer)
 
 ```sh
 # Add PPA repositories of those packages
@@ -78,5 +76,4 @@ sudo snap install pdftk
     com.github.johnfactotum.Foliate \
     md.obsidian.Obsidian \
     com.usebruno.Bruno \
-    com.discordapp.Discord
   ```

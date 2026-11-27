@@ -2,10 +2,25 @@
 [
   {
     "key": "alt+s",
-    "command": "workbench.action.files.saveAll"
+    "command": "workbench.action.files.saveAll",
   },
   {
     "key": "alt+n",
-    "command": "explorer.newFile"
-  }
+    "command": "explorer.newFile",
+  },
+  {
+    "key": "ctrl+shift+e",
+    "command": "-markdown.editor.cursorLogicalLineEndSelect",
+    "when": "false",
+  },
+  {
+    "key": "ctrl+b",
+    "command": "-markdown.extension.editing.toggleBold",
+    "when": "editorTextFocus && !editorReadonly && editorLangId =~ /^markdown$|^rmd$|^quarto$/",
+  },
+  {
+    "key": "ctrl+b",
+    "command": "-markdown.editor.cursorLeft",
+    "when": "false",
+  },
 ]

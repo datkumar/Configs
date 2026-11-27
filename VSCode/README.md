@@ -37,7 +37,7 @@ To view a list of your VSCode extensions: `code --list-extensions`
 
 Preview a wide range of VSCode themes for your language at [vscodethemes.com](https://vscodethemes.com/)
 
-You can refer my list of VSCode files within the `vscode/` folder:
+You can refer my list of VSCode files within the `vscode/` folder in the backed-up folder:
 
 - Settings in `settings.json` file
 - list of extensions in `extensions.txt` file

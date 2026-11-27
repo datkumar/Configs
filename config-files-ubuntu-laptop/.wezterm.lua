@@ -21,7 +21,7 @@ config.window_padding = {
 	left = 10,
 	right = 8,
 	top = 8,
-	bottom = 8,
+	bottom = 5,
 }
 config.initial_cols = 170
 config.initial_rows = 40
@@ -32,12 +32,13 @@ config.window_close_confirmation = "NeverPrompt"
 
 -- Fonts
 config.font = wezterm.font_with_fallback({
-	"JetBrains Mono",
+	-- "0xProto",
+	"JetBrains Mono NL",
 	"Symbols Nerd Font Mono",
 	"Noto Color Emoji",
 })
 config.font_size = 10
-config.line_height = 1.1
+config.line_height = 1.2
 
 -- Scrolling
 config.scrollback_lines = 12000

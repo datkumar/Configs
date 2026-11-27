@@ -19,25 +19,34 @@ setopt notify         # Job status notifications
 # Aliases
 # -------------------------------------------------------------
 # For a full list of active aliases, run `alias`
-#
+
 alias cls="clear"
 alias refreshenv="exec $SHELL"
 alias gedit="gnome-text-editor" # GNOME's bundled text editor isn't GEdit
 alias diskinfo="lsblk -o NAME,MOUNTPOINTS,TYPE,FSTYPE,FSVER,SIZE,FSUSED,FSAVAIL,MODEL,LABEL,UUID"
-alias cat="batcat" # bat command named 'batcat' in Ubuntu
 
-#
+# bat - Colored cat
+alias cat="batcat" # bat command named 'batcat' in Ubuntu
+# eza - Colored ls
 alias ls="eza"
 alias la="eza -a"
 alias ll="eza -alh"
 alias tree="eza --tree"
-
 # bat as a previewer for fzf
 alias fzf="fzf --preview 'batcat --color=always --line-range=:500 {}' --preview-window '~3'"
-
 # Colorizing man pages
 export MANPAGER="sh -c 'col -bx | batcat -l man -p'"
 export MANROFFOPT="-c"
+
+# Monitor Brightness control:
+alias get-brightness="ddcutil getvcp 10"
+alias set-brightness="ddcutil setvcp 10"
+alias bright++="ddcutil setvcp 10 + 5"
+alias bright--="ddcutil setvcp 10 - 5"
+# Set brightness to zero after 7PM
+if [[ $(date +"%H") -ge 19 ]]; then
+  set-brightness 0
+fi
 
 # Development aliases:
 # alias c="code"
@@ -46,6 +55,9 @@ alias fr="flutter run"
 alias fc="flutter clean"
 #alias fvm-start="flutter pub global activate fvm"
 alias start-dev-venv="source $HOME/.venv-global/dev-tools/bin/activate"
+
+# Update Versions:
+# alias fnm-node-update="fnm install lts-latest && fnm default lts-latest"
 
 # -------------------------------------------------------------
 # Prompt and Plugins
@@ -63,12 +75,28 @@ eval "$(zoxide init zsh)"
 # -------------------------------------------------------------
 # SSH Agent Setup
 # -------------------------------------------------------------
-if [ -z "$SSH_AUTH_SOCK" ]; then
-    # Start the ssh-agent
-    eval "$(ssh-agent -s)"
-    # Add default key. Will be prompted for your passphrase here, once per login
-    # The -q (quiet) flag suppresses output unless error.
-    ssh-add -q ~/.ssh/id_ed25519
+SSH_ENV="$HOME/.ssh/agent-env"
+
+# Try to source the file from a previous session first
+if [ -f "$SSH_ENV" ]; then
+  . "$SSH_ENV" > /dev/null
+fi
+
+# If variables from the file were not valid, or the file didn't exist,
+# start a new agent
+if [ -z "$SSH_AUTH_SOCK" ] || [ ! -S "$SSH_AUTH_SOCK" ]; then
+  eval "$(ssh-agent -s)" > /dev/null
+
+  # Save the new variables to the file
+  echo "SSH_AUTH_SOCK=$SSH_AUTH_SOCK" > "$SSH_ENV"
+  echo "SSH_AGENT_PID=$SSH_AGENT_PID" >> "$SSH_ENV"
+  chmod 600 "$SSH_ENV"
+fi
+
+# Add your key if it's not already loaded
+# The `ssh-add -l` command is quiet, so it won't clutter your terminal
+if ! ssh-add -l > /dev/null 2>&1; then
+  ssh-add ~/.ssh/id_ed25519
 fi
 
 
@@ -105,4 +133,14 @@ bindkey '\e[5C' forward-word
 # -------------------------------------------------------------
 # To check: zprof
 zmodload zsh/zprof
+
+
+# -------------------------------------------------------------
+# Dynamic Tooling (Moved from .zshenv)
+# -------------------------------------------------------------
+
+
+# SDKMAN! 
+[[ -s "$SDKMAN_DIR/bin/sdkman-init.sh" ]] && source "$SDKMAN_DIR/bin/sdkman-init.sh"
+
 

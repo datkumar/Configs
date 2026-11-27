@@ -15,7 +15,6 @@ return {
             vue = { "prettierd", "prettier" },
             scss = { "prettierd", "prettier" },
             less = { "prettierd", "prettier" },
-
             -- Config files
             toml = { "taplo" },
             lua = { "stylua" },
@@ -28,9 +27,10 @@ return {
             cpp = { "clang_format" },
             -- Go, Rust, Dart
             go = { "goimports", "gofumpt" },
-            rust = { "rustfmt" },
+            -- rust = { "rustfmt" },
             dart = { "dart_format" },
 
+            kotlin = { "ktlint" },
 
         },
         -- You can configure individual formatters if they need specific commands or arguments

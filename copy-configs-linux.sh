@@ -41,8 +41,16 @@ rm -rf "$D/"
 # Create Destination folder locations
 mkdir -p "$D/" "$D_CFG/" "$D_ETC/"
 
+
 # ----------------------------------------
-# Fedora PC specific stuff:
+# GNOME specific stuff:
+
+# List of Extensions
+gnome-extensions list --enabled >"$D/gnome-shell-extensions.txt"
+# Looks within ~/.local/share/gnome-shell/extensions
+
+# ----------------------------------------
+# Fedora-specific stuff:
 
 # # DNF config
 # cp "$S_ETC/dnf/dnf.conf" "$D_ETC/"
@@ -51,13 +59,22 @@ mkdir -p "$D/" "$D_CFG/" "$D_ETC/"
 # cp "$S_ETC/fstab" "$D_ETC/"
 
 # ----------------------------------------
-# GNOME specific stuff:
+# Ubuntu-specific stuff:
+
+# APT repositories list (enabled ones)
+ls -1 /etc/apt/sources.list.d \
+  | grep -vE '\.(orig|bak|save|distUpgrade)$' \
+  | awk '/\.disabled$/ {print "[disabled] " $0; next} {print "[enabled]  " $0}' \
+  > "$D_ETC/apt-repos.txt"
+
+# List of manually installed packages
+apt-mark showmanual | sort -u > "$D_ETC/manual-packages.txt"
 
 # List of Extensions
-# gnome-extensions list --enabled >"$D/gnome-shell-extensions.txt"
+gnome-extensions list --enabled >"$D/gnome-shell-extensions.txt"
 # Looks within ~/.local/share/gnome-shell/extensions
 
-# # ----------------------------------------
+# ----------------------------------------
 
 # ZSH
 cp "$S/.zshenv" "$D/"
@@ -170,7 +187,6 @@ find "$S_FONT/Google Fonts" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' >"$D/
 # -----------------------------------------------------------------------------------------
 # TODO: CHECK REMAINING
 
-# -----------------------------------------------------------------------------------------
 
 # # FIREFOX -------------------------------------
 # mkdir -p $DEST/firefox
