@@ -1,6 +1,6 @@
 # Configs ⚙️
 
-My systems are set up as **dual-boot** with Windows and either [Fedora](https://fedoraproject.org/workstation/) or [Ubuntu](https://ubuntu.com/download/desktop) distributions of Linux on two separate drives. So most of my configs are centred around those
+My systems are set up as **dual-boot** with Windows and either of [Fedora](https://fedoraproject.org/workstation/) or [Ubuntu](https://ubuntu.com/download/desktop) distributions of Linux on separate drives. So most of my configs are centred around installing stuff on Linux
 
 I've automated the process of copying _most_ of my config files via the [`copy-configs-linux.sh`](https://github.com/datkumar/Configs/blob/main/copy-configs-linux.sh) bash script. Open terminal in the cloned repo folder and run the script periodically to backup config files
 
@@ -59,7 +59,7 @@ My config files are kept in following folders:
 
 ### [Java](./Java/README.md)&ensp;<img alt="Java" src="./assets/java.svg" height="20">
 
-### [Flutter, Android Studio](./Flutter/README.md)&ensp;<img alt="Flutter" src="./assets/flutter.svg" height="20">
+### [Flutter, Android Studio](./Flutter-Android/README.md)&ensp;<img alt="Flutter" src="./assets/flutter.svg" height="20">
 
 ### [Go](./Go/README.md)&ensp;<img alt="Go" src="./assets/go.svg" height="20">
 

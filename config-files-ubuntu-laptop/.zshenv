@@ -1,87 +1,95 @@
 # ~/.zshenv – for persistent env setup, loads even in scripts
 # Loads before login shells
 
-# -------------------------------------------------------------
-# Environment Variables and Paths
-# -------------------------------------------------------------
+# ---------------------------------------------
+#  System preferences
+# ---------------------------------------------
+# Set locale to English (US) with UTF-8 encoding
+export LANG=en_US.UTF-8
 
-# For Sway:
+# For Sway Compatibility:
 export XDG_SESSION_TYPE=wayland
-export QT_QPA_PLATFORM=wayland
-
-
-# pnpm
-export PNPM_HOME="$HOME/.local/share/pnpm"
-export PATH="$PATH:$PNPM_HOME"
-
-# Go
-export PATH="$PATH:/usr/local/go/bin:$HOME/go/bin"
-
-# Flutter & Android
-export PATH="$PATH:$HOME/FlutterSdk/flutter/bin"
-export PATH="$PATH:$HOME/Android/Sdk/platform-tools"
-export PATH="$PATH:$HOME/Android/Sdk/emulator"
-export PATH="$PATH:$HOME/.pub-cache/bin"
-export PATH="$PATH:$HOME/.local/share/JetBrains/Toolbox/apps/android-studio/bin"
-export ANDROID_HOME="$HOME/Android/Sdk"
-
-# fnm (Fast Node Manager)
-export PATH="$HOME/.local/share/fnm:$PATH"
-
-# Deno
-[ -f "$HOME/.deno/env" ] && . "$HOME/.deno/env"
-
-# Rust
-[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
-
-
-
-# # Fast Node Manager (fnm)
-# export PATH="$HOME/.local/share/fnm:$PATH"
-# # Only switches node version when cd-ing into a project
-# eval "$(fnm env --use-on-cd --shell zsh)"  
-
-
-# # pnpm
-# export PNPM_HOME="$HOME/.local/share/pnpm"
-# [[ ":$PATH:" != *":$PNPM_HOME:"* ]] && export PATH="$PNPM_HOME:$PATH"
-
-
-# # Deno
-# . "$HOME/.deno/env"
-
-
-# # Go and it's binaries
-# export PATH="$PATH:/usr/local/go/bin:$HOME/go/bin"
-
-
-# # Rust
-# [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
-
-
-# # Flutter, Android
-# export PATH=$PATH:$HOME/FlutterSdk/flutter/bin
-# export ANDROID_HOME=$HOME/Android/Sdk
-# export PATH=$PATH:$ANDROID_HOME/platform-tools
-# export PATH=$PATH:$ANDROID_HOME/emulator
-# export PATH=$PATH:$HOME/.local/share/JetBrains/Toolbox/apps/android-studio/bin
-# export PATH=$PATH:$HOME/.pub-cache/bin
-
-
-# # Lua, LuaRocks
-# #export PATH=$PATH:$HOME/.luarocks/bin
-# #export LUA_PATH='/usr/local/share/lua/5.4/?.lua;/usr/share/lua/5.4/?.lua;/usr/share/lua/5.4/?/init.lua;/usr/lib64/lua/5.4/?.lua;/usr/lib64/lua/5.4/?/init.lua;./?.lua;./?/init.lua;/home/kumar/.luarocks/share/lua/5.4/?.lua;/home/kumar/.luarocks/share/lua/5.4/?/init.lua;/usr/local/share/lua/5.4/?/init.lua'
-# #export LUA_CPATH='/usr/lib64/lua/5.4/?.so;/usr/lib64/lua/5.4/loadall.so;./?.so;/home/kumar/.luarocks/lib/lua/5.4/?.so;/usr/local/lib/lua/5.4/?.so'
+# export QT_QPA_PLATFORM=wayland
+export QT_QPA_PLATFORM=xcb
 
 
 # Preferred Editor per environment
 if [[ -n $SSH_CONNECTION ]]; then
   export EDITOR='nano'
 else
-  export EDITOR='gnome-text-editor'
+  export EDITOR='nano'
 fi
 
+# ---------------------------------------------
+#  Dev Stuff
+# ---------------------------------------------
+# fnm (Fast Node Manager) directory
+export FNM_DIR="$HOME/.local/share/fnm"
+# Run "fnm install --lts" and "fnm use lts-latest" now-n-then to keep Node version updated
 
-# # If you want to manually set your language environment
-# # export LANG=en_US.UTF-8
+# pnpm directory
+# Might have to set: pnpm config set global-bin-dir "$HOME/.local/share/pnpm"
+export PNPM_HOME="$HOME/.local/share/pnpm"
+
+# Go
+export GOROOT="/usr/local/go"
+export GOPATH="$HOME/go"
+export GOBIN="$GOPATH/bin"
+export GOPROXY="https://proxy.golang.org,direct"
+
+# Android SDKs
+export ANDROID_HOME="$HOME/Android/Sdk"
+
+# SDKMAN! directory
+export SDKMAN_DIR="$HOME/.sdkman"
+
+# Rust (cargo)
+[ -f "HOME/.cargo/env" ] && . "HOME/.cargo/env"
+
+# Deno
+[ -f "HOME/.deno/env" ] && . "HOME/.deno/env"
+
+
+##uv 'dev-tools' virtual environment's binaries
+#[ -f "HOME/.local/bin/env"]&&."HOME/.local/bin/env" 
+#export PATH="HOME/.venvs/dev-tools/bin:PATH"
+
+# ---------------------------------------------
+# Single clean PATH construction:
+
+# Reset PATH to a clean system baseline first
+export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin"
+
+# Basic Static PATH construction i.e. No $(...) or dynamic commands here
+typeset -U path PATH
+path=(
+  # User's local binaries
+  "$HOME/.local/bin"
+  # PNPM binary and packages
+  "$PNPM_HOME/bin"
+  "$PNPM_HOME"
+  # FNM default "node" installation location
+  "$FNM_DIR/aliases/default/bin"
+  # Go
+  "$GOROOT/bin" 
+  "$GOBIN"
+  # Rust
+  "$HOME/.cargo/bin"
+  # uv 'dev-tools' virtual environment's binaries
+  "$HOME/.venv-global/my-dev/bin"
+  # Android Emulator, Platform tools, Android Studio
+  "$ANDROID_HOME/emulator" 
+  "$ANDROID_HOME/platform-tools" 
+  "$HOME/.local/share/JetBrains/Toolbox/apps/android-studio/bin"
+  # Flutter
+  "$HOME/FlutterSdk/flutter/bin"
+  # Append all above to existing PATH
+  $path
+)
+export PATH
+
+# ---------------------------------------------
+# Dynamic Tool Managers (After PATH is set)
+# ---------------------------------------------
+
 

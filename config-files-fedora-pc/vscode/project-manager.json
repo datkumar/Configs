@@ -1,38 +1,42 @@
 [
 	{
+		"name": "Configs",
 		"fullPath": "/home/kumar/Desktop/Dev/Configs",
-		"name": "Configs"
+		"icon": "$(git-branch)"
 	},
 	{
-		"fullPath": "/home/kumar/Desktop/Dev/datkumar",
-		"name": "datkumar"
-	},
-	{
-		"fullPath": "/home/kumar/Desktop/Dev/kitchen-docs",
-		"name": "kitchen-docs"
-	},
-	{
-		"fullPath": "/home/kumar/Desktop/Dev-learn/advent-of-code",
-		"name": "advent-of-code"
-	},
-	{
-		"fullPath": "/home/kumar/Desktop/Dev/datkumar.github.io",
-		"name": "datkumar.github.io"
-	},
-	{
+		"name": "code-journal",
 		"fullPath": "/home/kumar/Desktop/Dev/code-journal",
-		"name": "code-journal"
+		"icon": "$(git-branch)"
 	},
 	{
+		"name": "qed42-store",
+		"fullPath": "/home/kumar/Desktop/Dev/qed42-store",
+		"icon": "$(git-branch)"
+	},
+	{
+		"name": "threadit",
 		"fullPath": "/home/kumar/Desktop/Dev/threadit",
-		"name": "threadit"
+		"icon": "$(git-branch)"
 	},
 	{
-		"fullPath": "/home/kumar/Desktop/Dev-learn/webflyx",
-		"name": "webflyx"
+		"name": "datkumar",
+		"fullPath": "/home/kumar/Desktop/Dev/datkumar",
+		"icon": "$(git-branch)"
 	},
 	{
+		"name": "vocab-site",
 		"fullPath": "/home/kumar/Desktop/Dev/vocab-site",
-		"name": "vocab-site"
+		"icon": "$(git-branch)"
+	},
+	{
+		"name": "datkumar.github.io",
+		"fullPath": "/home/kumar/Desktop/Dev/datkumar.github.io",
+		"icon": "$(git-branch)"
+	},
+	{
+		"name": "kitchen-docs",
+		"fullPath": "/home/kumar/Desktop/Dev/kitchen-docs",
+		"icon": "$(git-branch)"
 	}
 ]

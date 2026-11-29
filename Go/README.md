@@ -2,9 +2,9 @@
 
 ## Installation
 
-### Manual installation (recommended)
+### Installing Go manually (recommended)
 
-It provides the latest Go version's installation
+Manual installation is recommended as it provides the up-to-date latest Go version
 
 First, download the binary release tarball for Linux from [their downloads page](https://go.dev/dl/). Then follow their [installation instructions](https://go.dev/doc/install):
 
@@ -16,13 +16,13 @@ First, download the binary release tarball for Linux from [their downloads page]
   sudo rm -rf /usr/local/go
   ```
 
-- Unzip the tarball & copy that `go` folder to `/usr/local/` :
+- Unzip the tarball contents i.e. `go` folder into `/usr/local/` :
 
   ```sh
   sudo tar -C /usr/local -xzf go*linux-amd64.tar.gz
   ```
 
-- Add `go` to `PATH` in your SHELL profile file (`~/.bashrc` or `~/.zshrc`)
+- Add the `go` binary present in that folder to your `PATH` in your SHELL profile file (`~/.bashrc` or `~/.zshrc`)
 
   ```sh
   export PATH=$PATH:/usr/local/go/bin
@@ -40,11 +40,13 @@ First, download the binary release tarball for Linux from [their downloads page]
   go version
   ```
 
-### Installation via package manager
+---
+
+### Installing Go via your package manager
 
 > **Not recommended** if you wish to have the latest version of Go on your system
 
-Most likely, there exists a some package of the Go language within the repositories of your package manager for your Linux distro. These may not be the latest Go version but are recent enough and tested to work well on your distro. For my Fedora distro, I referred the [Fedora Developer portal page](https://developer.fedoraproject.org/tech/languages/go/go-installation.html) for installing Go via Fedora's package manager `dnf`:
+Most likely, there exists a some package of the Go language within the repositories of the package manager for your Linux distro. These may not be the latest Go version but are recent enough and tested to work well on your distro. For my Fedora distro, I referred the [Fedora Developer portal page](https://developer.fedoraproject.org/tech/languages/go/go-installation.html) for installing Go via Fedora's package manager `dnf`:
 
 ```sh
 # Fedora (dnf):

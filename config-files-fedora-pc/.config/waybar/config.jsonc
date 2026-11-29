@@ -4,10 +4,8 @@
 
   "layer": "top",
   "position": "top",
-
   // minimum height 36 required
   "height": 36,
-
   // Gaps in between the different modules
   // "spacing": 20,
 
@@ -16,7 +14,7 @@
     "sway/workspaces",
     "custom/media",
     "sway/mode",
-    "sway/scratchpad"
+    "sway/scratchpad",
   ],
   "modules-center": ["clock"],
   "modules-right": [
@@ -26,8 +24,9 @@
     "memory",
     "cpu",
     "pulseaudio",
+    "custom/brightness",
+    "custom/power",
     "custom/nightlight",
-    "custom/brightness"
   ],
 
   "sway/workspaces": {
@@ -39,15 +38,38 @@
       "1": "󰈹",
       "2": "",
       "3": "",
-      "4": "",
+      "4": "󰈚",
+      "5": "",
+      "6": "",
       "urgent": "",
-      "default": "󰓩"
-    }
+      "default": "󰓩",
+    },
   },
 
   "clock": {
-    "format": "{:%d %b  %I:%M %p}",
-    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+    "format": " {:%d/%m (%a)   %I:%M %p }",
+    "tooltip-format": "<tt><small>{calendar}</small></tt>",
+    "calendar": {
+      "mode": "year",
+      "mode-mon-col": 3,
+      "weeks-pos": "right",
+      "on-scroll": 1,
+      "on-click-right": "mode",
+      "format": {
+        "months": "<span color='#f0468d'><b>{}</b></span>",
+        "days": "<span color='#bfbfbb'><b>{}</b></span>",
+        "weeks": "<span color='#8debc1'>w{}</span>",
+        "weekdays": "<span color='#52aeeb'>{}</span>",
+        "today": "<span color='#fff129'><b><u>{}</u></b></span>",
+      },
+    },
+    "actions": {
+      "on-click-right": "mode",
+      "on-click-forward": "tz_up",
+      "on-click-backward": "tz_down",
+      "on-scroll-up": "shift_up",
+      "on-scroll-down": "shift_down",
+    },
   },
 
   "cpu": {
@@ -56,43 +78,34 @@
     "states": {
       "good": 0,
       "moderate": 50,
-      "bad": 80
-    }
+      "bad": 80,
+    },
   },
 
   "memory": {
-    "format": " {}%",
+    "interval": 5,
+    "format": " {percentage}%",
     "tooltip": true,
+    "tooltip-format": "Memory:\t{used:.1f}G / {total:.1f}G\nSwap:\t{swapUsed:.1f}G / {swapTotal:.1f}G",
     "states": {
       "good": 0,
       "moderate": 50,
-      "bad": 80
-    }
-  },
-
-  "battery": {
-    "states": {
-      "good": 75,
-      "warning": 40,
-      "critical": 20
+      "bad": 80,
     },
-    "interval": 5, // coz it didn't update automatically on udev events
-    "format": "{icon} {capacity}%",
-    "format-charging": "{capacity}% 󰚥",
-    "format-plugged": "{capacity}% 󰚥",
-    "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰂀", "󰂁", "󰂂", "󰁹"]
   },
 
   "network": {
     "interval": 2,
+    "on-click": "nm-connection-editor",
     "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
-    "format-wifi": "{icon} {essid}  <span color='#42e82c'>󰜮 {bandwidthDownBytes}</span>  <span color='#f28735'>󰜷 {bandwidthUpBytes}</span>",
-    "format-ethernet": "󰈀 Eth  <span color='#42e82c'>󰜮 {bandwidthDownBytes}</span>  <span color='#f28735'>󰜷 {bandwidthUpBytes}</span>",
-    "format-disconnected": " Disconnected",
-    "tooltip-format-wifi": "Wi-Fi: {essid}\nDownload: {bandwidthDownBytes}\nUpload: {bandwidthUpBytes}\nSignal: {signalStrength}%\nInterface: {ifname}\nIP: {ipaddr}",
-    "tooltip-format-ethernet": "Ethernet\nDownload: {bandwidthDownBytes}\nUpload: {bandwidthUpBytes}\nInterface: {ifname}\nIP: {ipaddr}",
+    "format": "<span color='#9ef739'> {bandwidthDownBytes}</span>  <span color='#fc954c'> {bandwidthUpBytes}</span>",
+    "format-wifi": "{icon} {essid}  <span color='#9ef739'> {bandwidthDownBytes}</span>  <span color='#fc954c'> {bandwidthUpBytes}</span>",
+    "format-ethernet": "󰈀 Eth  <span color='#9ef739'> {bandwidthDownBytes}</span>  <span color='#fc954c'> {bandwidthUpBytes}</span>",
+    "format-disconnected": "<span> Disconnected</span>",
+    "tooltip-format": "Download Speed:\t{bandwidthDownBytes}\nUpload Speed:\t{bandwidthUpBytes}\nInterface name:\t{ifname}\nIP Address:\t{ipaddr}",
+    "tooltip-format-wifi": "Wi-Fi SSID:\t{essid}\nDownload Speed:\t{bandwidthDownBytes}\nUpload Speed:\t{bandwidthUpBytes}\nInterface name:\t{ifname}\nIP Address:\t{ipaddr}\nSig. Strength:\t{signalStrength}%",
+    "tooltip-format-ethernet": "Ethernet Connected 󰈀\nDownload Speed:\t{bandwidthDownBytes}\nUpload Speed:\t{bandwidthUpBytes}\nInterface name:\t{ifname}\nIP Address:\t{ipaddr}",
     "tooltip-format-disconnected": "No Network Connection",
-    "on-click": "nm-connection-editor"
   },
 
   "custom/brightness": {
@@ -104,7 +117,7 @@
     "interval": 2,
     "on-click": "$HOME/scripts/waybar/monitor-brightness.py +5 && pkill -RTMIN+9 waybar",
     "on-click-right": "$HOME/scripts/waybar/monitor-brightness.py -5 && pkill -RTMIN+9 waybar",
-    "signal": 9
+    "signal": 9,
   },
 
   "custom/nightlight": {
@@ -113,7 +126,7 @@
     "return-type": "json",
     "interval": 10,
     "signal": 5,
-    "tooltip": true
+    "tooltip": true,
   },
 
   "bluetooth": {
@@ -126,10 +139,10 @@
     "tooltip-format-off": "BT OFF",
     "tooltip-format-on": "BT ON. No device connected",
     "tooltip-format-connected": "BT Connected devices: \n{device_enumerate}",
-    "tooltip-format-enumerate-connected": "- {device_alias} ({device_battery_percentage}%)",
-    "tooltip-format-no-controller": "No BT controller found.",
+    "tooltip-format-enumerate-connected": " - {device_alias} ({device_battery_percentage}%)",
+    "tooltip-format-no-controller": "No BT controller found",
     "on-click": "blueman-manager",
-    "on-click-right": "$HOME/scripts/waybar/bt-toggle.sh"
+    "on-click-right": "$HOME/scripts/waybar/bt-toggle.sh",
   },
 
   "pulseaudio": {
@@ -137,7 +150,6 @@
     "on-scroll-up": "$HOME/scripts/waybar/limit-vol-incr.sh",
     "on-scroll-down": "pactl set-sink-volume @DEFAULT_SINK@ -5%",
     "on-click": "pavucontrol",
-
     "format-icons": {
       "headphone": "󰋋",
       "hands-free": "󰋋",
@@ -145,20 +157,17 @@
       "phone": "",
       "portable": "",
       "car": "",
-      "default": ["", "", ""]
+      "default": ["", "", ""],
     },
-
     "format": "{icon} {volume}%{format_source}",
-
     "format-bluetooth": "{icon} {volume}%{format_source}",
     "format-bluetooth-muted": "󰂲{icon}{format_source}",
-    "format-muted": "{format_source}",
-
-    "format-source": " <span color='#f24646'>  {volume}%</span>", // space added before
-    "format-source-muted": "" // hide when off
+    "format-muted": " {format_source}",
+    "format-source": " <span color='#e39791'>  {volume}%</span>", // space added before
+    "format-source-muted": "", // hide when off
   },
 
-  // Controlled via your script: $HOME/scripts/waybar/mediaplayer.py
+  // Controlled via script: $HOME/scripts/waybar/mediaplayer.py
   "custom/media": {
     "interval": 2,
     "format": "{}",
@@ -167,29 +176,35 @@
     "escape": true,
     "exec": "$HOME/scripts/waybar/mediaplayer.py 2> /dev/null",
     "max-length": 50,
-
     "format-icons": {
       // Optional: You can leave this empty or remove it entirely
-      "default": ""
+      "default": "",
     },
-
     "on-click": "playerctl play-pause",
     "on-click-right": "playerctl next",
     "on-scroll-down": "playerctl previous",
-    "on-scroll-up": "playerctl previous"
+    "on-scroll-up": "playerctl previous",
+  },
+
+  "custom/power": {
+    "exec": "$HOME/scripts/waybar/power-info.py",
+    "tooltip": true,
+    "interval": 2,
+    "return-type": "json",
+    "format": "{}",
   },
 
   // System tray for apps like Blueman, volume, notifications
   "tray": {
     // "icon-size": 21,
-    "spacing": 10
+    "spacing": 10,
   },
 
   // ================ UNUSED MODULES IDK ================
 
   // Shows current Sway mode (e.g., resize mode).
   "sway/mode": {
-    "format": "<span style'italic'>{}</span>"
+    "format": "<span style'italic'>{}</span>",
   },
 
   // Shows how many windows are hidden in the scratchpad
@@ -198,7 +213,7 @@
     "show-empty": false,
     "format-icons": ["", ""],
     "tooltip": true,
-    "tooltip-format": "{app}: {title}"
+    "tooltip-format": "{app}: {title}",
   },
 
   // Shows thermal info
@@ -208,7 +223,7 @@
     "critical-threshold": 80,
     // "format-critical": "{temperatureC}°C {icon}",
     "format": "{temperatureC}°C {icon}",
-    "format-icons": ["", "", ""]
+    "format-icons": ["", "", ""],
   },
 
   // Shows Caps Lock, Num Lock, layout indicators
@@ -218,8 +233,8 @@
     "format": "{name} {icon}",
     "format-icons": {
       "locked": "",
-      "unlocked": ""
-    }
+      "unlocked": "",
+    },
   },
 
   // Music Player Daemon
@@ -230,24 +245,24 @@
     "unknown-tag": "N/A",
     "interval": 2,
     "consume-icons": {
-      "on": " "
+      "on": " ",
     },
     "random-icons": {
       "off": "<span color=\"#f53c3c\"></span> ",
-      "on": " "
+      "on": " ",
     },
     "repeat-icons": {
-      "on": " "
+      "on": " ",
     },
     "single-icons": {
-      "on": "1 "
+      "on": "1 ",
     },
     "state-icons": {
       "paused": "",
-      "playing": ""
+      "playing": "",
     },
     "tooltip-format": "MPD (connected)",
-    "tooltip-format-disconnected": "MPD (disconnected)"
+    "tooltip-format-disconnected": "MPD (disconnected)",
   },
 
   // Indicates whether your screen blanking is paused (useful when watching videos)
@@ -255,7 +270,7 @@
     "format": "{icon}",
     "format-icons": {
       "activated": "",
-      "deactivated": ""
-    }
-  }
+      "deactivated": "",
+    },
+  },
 }

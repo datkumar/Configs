@@ -1,0 +1,11 @@
+netspeedsimplified@prateekmedia.extension
+Vitals@CoreCoding.com
+space-bar@luchrioh
+pip-on-top@rafostar.github.com
+dash-to-dock@micxgx.gmail.com
+ding@rastersoft.com
+snapd-prompting@canonical.com
+snapd-search-provider@canonical.com
+tiling-assistant@ubuntu.com
+ubuntu-appindicators@ubuntu.com
+web-search-provider@ubuntu.com

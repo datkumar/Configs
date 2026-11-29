@@ -1,110 +1,196 @@
 # PostgreSQL <img alt="PostgreSQL" src="../assets/postgres.svg" height="28">
 
-Go to the [Postgres Linux downloads page](https://www.postgresql.org/download/linux/) and follow instructions as per your Linux distro and postgres versions
+- [PostgreSQL ](#postgresql-)
+  - [PostgreSQL packages](#postgresql-packages)
+  - [Installing Postgres via PGDG repo](#installing-postgres-via-pgdg-repo)
+  - [Post-install steps](#post-install-steps)
+  - [Installing PgAdmin4](#installing-pgadmin4)
+    - [Installing via PgAdmin repo](#installing-via-pgadmin-repo)
+      - [Installing PgAdmin as Container in Fedora](#installing-pgadmin-as-container-in-fedora)
+  - [Install DBeaver ](#install-dbeaver-)
 
-## Packages available
+Go to the [Postgres Linux downloads page](https://www.postgresql.org/download/linux/), select your distro and postgres version. Then proceed with the mentioned steps
 
-An overview of the various library packages available (names as present for **Fedora**):
+You can either install Postgres via your Linux distro's **package manager** (`dnf`, `apt` etc.) or via the packages from the **PGDG** (PostgreSQL Global Development Group) repo. Installing from the PGDG repo is better as you get the latest up-to-date releases of all the packages
 
-| Package              | Purpose                                                                                                                                                                                                                                                                                                       |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `postgresql`         | Core PostgreSQL client utilities like `psql`, `pg_dump`, `pg_restore`                                                                                                                                                                                                                                         |
-| `postgresql-server`  | Everything needed to run a PostgreSQL server instance on your machine. Includes server binaries like `postgres` daemon, init-tools, config files etc                                                                                                                                                          |
-| `postgresql-client`  | Client-only package that provides the tools needed to connect to a PostgreSQL server (local or remote)                                                                                                                                                                                                        |
-| `pgAdmin4`           | A GUI tool for managing PostgreSQL databases                                                                                                                                                                                                                                                                  |
-| `postgresql-contrib` | A set of additional modules and extensions to add extra functionality to PostgreSQL such as full-text search, advanced statistical analysis, or custom data types. For example, `hstore` (key-value store), `pg_stat_statements` (query performance stats), `tablefunc` (functions for crosstab/pivot tables) |
-| `libpq`              | The C library for interfacing with PostgreSQL                                                                                                                                                                                                                                                                 |
+Whichever one you pick **don't mix packages** between the two i.e. install all your packages from only either one of the two methods, NOT like `postgres-` packages from package manager and `pgadmin4` ones from PGDG. This is done to avoid conflicts
+
+## PostgreSQL packages
+
+This is an overview of the various library packages available for Linux. Here, `XX` denotes version number. The package names are different for respective Linux distro's repositories (`apt` for Ubuntu/Debian and `dnf` for Fedora/RHEL):
+
+- `postgresql-common` (apt only): cluster-management wrapper available **ONLY for Debian and Ubuntu** systems. It enables running multiple PostgreSQL versions and clusters side by side and includes the official helper configuration script
+- `postgresql-XX` (apt) or `postgresqlXX-server` (dnf): core database server. Includes everything needed to run a PostgreSQL DB server instance on your machine. Includes server binaries like `postgres` daemon, init-tools, config files etc
+- `postgresql-client-XX` (apt) or `postgresqlXX-client` (dnf): client libraries and client binaries like `psql` to connect to any PostgreSQL server (local or remote)
+- `postgresqlXX-contrib` (dnf only): extension modules to add extra functionality to PostgreSQL such as `hstore` (key-value data type), `pg_stat_statements` (query execution statistics), `tablefunc` (crosstab/pivot functions), `pg_trgm` (trigram similarity/indexing) etc
+- `postgresql-doc-XX` (apt) or `postgresqlXX-docs` (dnf): documentation
+- `pgAdmin4`: A GUI tool for managing PostgreSQL databases, has both browser and desktop app interfaces
+
+<!-- - `postgresql` : Core PostgreSQL client utilities like `psql`, `pg_dump`, `pg_restore` -->
+<!-- - `libpq`: The C library for interfacing with PostgreSQL -->
 
 ---
 
-- You can either install Postgres via your Linux distro's **package manager** (`dnf`, `apt` etc.) or via the packages from the **PGDG repo**
-- The latter is better for the latest up-to-date releases, but the former is better for stability as it's well-tested for your distro. Last time I tried, PgAdmin4 didn't install correctly via the Fedora's `dnf`, so **I'll recommend PGDG** method
+## Installing Postgres via PGDG repo
 
-> Whichever one you pick **don't mix packages** between the two i.e. install all your packages from only either one of the two, NOT like `postgres*` ones from package manager and `pgadmin4` ones from PGDG. This is done to avoid conflicts
+Referring the PGDG download page instructions [for Ubuntu/Debian](https://www.postgresql.org/download/linux/ubuntu/) and [for Fedora/RHEL](https://www.postgresql.org/download/linux/redhat/):
+
+> Due to the shorter support cycle on Fedora, some latest version of PostgreSQL might not be available for Fedora. So you would have to install package for an earlier Fedora release or install a lower postgres version
+
+- Set up the **PGDG repo** in your package manager and install PostgreSQL packages:
+
+  Steps for **Ubuntu/Debian**:
+
+  ```sh
+  # Install prerequisites:
+  sudo apt install -y curl ca-certificates gpg
+  # Install prerequisites and cluster management package:
+  sudo apt install -y postgresql-common
+  # Run automated PGDG repository configuration script
+  sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh
+  # Install server, client and documentation packages
+  sudo apt update
+  sudo apt install postgresql-19 postgresql-client-19 postgresql-doc-19
+  ```
+
+  Steps for **Fedora/RHEL**:
+
+  ```sh
+  # Install prerequisites:
+  sudo dnf install -y curl ca-certificates gpg
+  # Install the repository RPM:
+  sudo dnf install -y https://download.postgresql.org/pub/repos/yum/reporpms/F-45-x86_64/pgdg-fedora-repo-latest.noarch.rpm
+  # Install PostgreSQL packages: server, client, extension modules and docs
+  sudo dnf install postgresql19 postgresql19-server postgresql19-contrib postgresql19-docs
+  # Initialize the database
+  sudo /usr/pgsql-19/bin/postgresql-19-setup initdb
+  ```
+
+- Enable automatic start of the `postgresql` service on device bootup. Start the service and verify that it is running:
+
+  ```sh
+  # For Ubuntu/Debian:
+  sudo systemctl enable postgresql
+  sudo systemctl start postgresql
+  sudo systemctl status postgresql
+
+  # For Fedora/RHEL:
+  sudo systemctl enable postgresql-19
+  sudo systemctl start postgresql-19
+  sudo systemctl status postgresql-19
+  ```
+
+<details>
+<summary>Expand this to see what the status output should look like</summary>
+
+**Ubuntu** status output:
+
+```sh
+$ pg_lsclusters
+Ver Cluster Port Status Owner    Data directory              Log file
+19  main    5432 online postgres /var/lib/postgresql/19/main /var/log/postgresql/postgresql-19-main.log
+
+$ sudo systemctl status postgresql
+[sudo: authenticate] Password:
+● postgresql.service - PostgreSQL RDBMS
+     Loaded: loaded (/usr/lib/systemd/system/postgresql.service; enabled; preset: enabled)
+     Active: active (exited) since Wed 2026-11-25 17:40:54 IST; 22h ago
+ Invocation: 6665340e8d4540f28abae7df6e27d5b1
+   Main PID: 1768 (code=exited, status=0/SUCCESS)
+   Mem peak: 1.7M
+        CPU: 16ms
+
+Nov 25 17:40:54 Ideapad systemd[1]: Starting postgresql.service - PostgreSQL RDBMS...
+Nov 25 17:40:54 Ideapad systemd[1]: Finished postgresql.service - PostgreSQL RDBMS.
+```
+
+**Fedora** status output:
+
+```sh
+● postgresql-19.service - PostgreSQL 19 database server
+    Loaded: loaded (/usr/lib/systemd/system/postgresql-19.service; enabled; preset: disabled)
+    Drop-In: /usr/lib/systemd/system/service.d
+            └─10-timeout-abort.conf
+    Active: active (running) since Thu 2026-11-26 15:18:36 IST; 19s ago
+Invocation: 21577e2a399f4a3eaa1d09d6414bd875
+      Docs: https://www.postgresql.org/docs/19/static/
+    Process: 73070 ExecStartPre=/usr/pgsql-19/bin/postgresql-19-check-db-dir "\${PGDATA}" (code=exited, status=0/SUCCESS)
+  Main PID: 73073 (postgres)
+      Tasks: 9 (limit: 37387)
+    Memory: 25.6M (peak: 26.6M)
+        CPU: 38ms
+    CGroup: /system.slice/postgresql-19.service
+            ├─73073 /usr/pgsql-19/bin/postgres -D /var/lib/pgsql/19/data/
+            ├─73074 "postgres: syslogger "
+            ├─73075 "postgres: io worker 0"
+            ├─73076 "postgres: io worker 1"
+            ├─73077 "postgres: checkpointer "
+            ├─73078 "postgres: background writer "
+            ├─73080 "postgres: walwriter "
+            ├─73081 "postgres: autovacuum launcher "
+            └─73082 "postgres: logical replication launcher "
+
+Nov 26 15:18:36 fedora-pc systemd[1]: Starting postgresql-19.service - PostgreSQL 19 database server...
+Nov 26 15:18:36 fedora-pc postgres[73073]: 2026-11-26 15:18:36.810 IST [73073] LOG:  redirecting log output to logging collector process
+Nov 26 15:18:36 fedora-pc postgres[73073]: 2026-11-26 15:18:36.810 IST [73073] HINT:  Future log output will appear in directory "log".
+Nov 26 15:18:36 fedora-pc systemd[1]: Started postgresql-19.service - PostgreSQL 19 database server.
+```
+
+</details>
+
+<br>
+
+> You can explore the contents of the various database folder locations such as the data-directory called `PGDATA`, log directory, the `pg_hba.conf` for Host-based Authentication config and much more
+
+<details>
+<summary>Expand this to see the various contents of your installation</summary>
+
+Below are the **Debian/Ubuntu** installation's locations:
+
+```sh
+$ sudo ls -F /var/lib/postgresql/19/main
+PG_VERSION  global/        pg_dynshmem/   pg_logical/    pg_notify/    pg_serial/     pg_stat/      pg_subtrans/  pg_twophase/  pg_xact/              postmaster.opts
+base/       pg_commit_ts/  pg_hosts.conf  pg_multixact/  pg_replslot/  pg_snapshots/  pg_stat_tmp/  pg_tblspc/    pg_wal/       postgresql.auto.conf  postmaster.pid
+
+$ ls -F /var/log/postgresql/
+postgresql-19-main.log
+
+$ ls -F /etc/postgresql/19/main/
+conf.d/  environment  pg_ctl.conf  pg_hba.conf  pg_ident.conf  postgresql.conf  start.conf
+```
+
+Below are the **Fedora** installation's locations. The `initdb.log` file contains the DB initialization log
+
+```sh
+$ sudo ls -F /var/lib/pgsql/19
+backups/  data/  initdb.log
+
+$ sudo ls -F /var/lib/pgsql/19/data
+base/             log/           pg_hba.conf    pg_logical/    pg_replslot/   pg_stat/      pg_tblspc/    pg_wal/               postgresql.conf
+current_logfiles  pg_commit_ts/  pg_hosts.conf  pg_multixact/  pg_serial/     pg_stat_tmp/  pg_twophase/  pg_xact/              postmaster.opts
+global/           pg_dynshmem/   pg_ident.conf  pg_notify/     pg_snapshots/  pg_subtrans/  PG_VERSION    postgresql.auto.conf  postmaster.pid
+
+$ sudo ls -F /var/lib/pgsql/19/data/log
+postgresql-Thu.log
+```
+
+</details>
 
 ---
 
-## Installing Postgres (via PGDG)
-
-As per the instructions for **Postgres 17** on **Fedora** selected from their [RedHat guide](https://www.postgresql.org/download/linux/redhat/):
-
-- Add the PGDG Fedora repository RPM
-
-  ```sh
-  sudo dnf install -y https://download.postgresql.org/pub/repos/yum/reporpms/F-40-x86_64/pgdg-fedora-repo-latest.noarch.rpm
-  ```
-
-  > Due to the shorter support cycle on Fedora, **all supported versions of PostgreSQL are not available for Fedora**
-
-  For example, when I recently upgraded to **Fedora 41**, the PGDG repo's `.rpm` files were not yet present for Fedora 41 at `https://download.postgresql.org/pub/repos/yum/reporpms/F-41-x86_64/` url, but were available at one Fedora version lower at `https://download.postgresql.org/pub/repos/yum/reporpms/F-40-x86_64/` from which `pgdg-fedora-repo-latest.noarch.rpm` was the required one
-
-- Install specified latest-version packages for server, client and extensions. Note that the client package is called `postgresql`; no such package as `postgresql-client` for Fedora
-
-  ```sh
-  # Might ask to import GPG keys
-  sudo dnf install -y postgresql17-server postgresql17 postgresql17-contrib
-  ```
-
-  The binaries (like `psql`, `pg_dump`, `createdb` etc.) would be installed in location such as: `/usr/pgsql-17/bin`
-
-- Initialize Postgres:
-
-  ```sh
-  sudo /usr/pgsql-17/bin/postgresql-17-setup initdb
-  ```
-
-  Database would be initialized in the folder `/var/lib/pgsql/17/data`. Within it, the `pg_hba.conf` file is used for configuring Client Authentication
-
-  Also, you can find the DB initialization log would be at `/var/lib/pgsql/17/initdb.log`
-
-- Enable automatic start on booting up and verify status
-
-  ```sh
-  sudo systemctl enable postgresql-17
-  sudo systemctl start postgresql-17
-  sudo systemctl status postgresql-17
-  ```
-
-  The output would look like:
-
-  ```sh
-  ● postgresql-17.service - PostgreSQL 17 database server
-      Loaded: loaded (/usr/lib/systemd/system/postgresql-17.service; enabled; preset: disabled)
-      Drop-In: /usr/lib/systemd/system/service.d
-              └─10-timeout-abort.conf
-      Active: active (running) since Sat 2024-11-02 15:07:13 IST; 29min ago
-  Invocation: 334f6941dbcc4ffda358e991e1a99d5a
-        Docs: https://www.postgresql.org/docs/17/static/
-    Main PID: 1449 (postgres)
-        Tasks: 7 (limit: 37332)
-      Memory: 47.5M (peak: 50M)
-          CPU: 303ms
-      CGroup: /system.slice/postgresql-17.service
-              ├─1449 /usr/pgsql-17/bin/postgres -D /var/lib/pgsql/17/data/
-              ├─1490 "postgres: logger "
-              ├─1495 "postgres: checkpointer "
-              ├─1496 "postgres: background writer "
-              ├─1498 "postgres: walwriter "
-              ├─1499 "postgres: autovacuum launcher "
-              └─1500 "postgres: logical replication launcher "
-
-  Nov 02 15:07:13 fedora-pc systemd[1]: Starting postgresql-17.service - PostgreSQL 17 database server...
-  Nov 02 15:07:13 fedora-pc postgres[1449]: 2024-11-02 15:07:13.071 IST [1449] LOG:  redirecting log output to logging collector process
-  Nov 02 15:07:13 fedora-pc postgres[1449]: 2024-11-02 15:07:13.071 IST [1449] HINT:  Future log output will appear in directory "log".
-  Nov 02 15:07:13 fedora-pc systemd[1]: Started postgresql-17.service - PostgreSQL 17 database server.
-  ```
-
-## Post-install steps for Postgres
+## Post-install steps
 
 Run `psql --help` to know available options
 
-- First admin login (As user `postgres`, connect to db `postgres`):
+> Postgres uses [Ident Authentication](https://www.postgresql.org/docs/current/auth-ident.html) to automatically match UNIX usernames with Postgres usernames. See the `pg_ident.conf` file defines the mapping. While creating first user, make sure the name is same as your device's hostname (check via `whoami` command)
+
+- Launch `psql` first-time with root login: as user `postgres`, connect to DB `postgres`
 
   ```sh
   sudo -u postgres psql
   ```
 
-- Set Admin password:
+- Set password for admin user `postgres`:
 
   ```sh
   postgres=# \password postgres
@@ -113,169 +199,244 @@ Run `psql --help` to know available options
   postgres=#
   ```
 
-- Create User i.e. role and their owned DB
+- Create a user named `kumar` (replace it with your hostname) and a DB whose owner is this user. Make this user as a super-user as well as grant it all privileges over this created DB:
 
   ```sql
-  postgres=# CREATE USER kumar WITH PASSWORD 'abcd1234';
+  postgres=# CREATE USER kumar WITH PASSWORD 'abcd123';
   CREATE ROLE
   postgres=# ALTER USER kumar SUPERUSER;
   ALTER ROLE
   postgres=# CREATE DATABASE my_db OWNER kumar;
   CREATE DATABASE
-  postgres=# exit
+  postgres=# GRANT ALL PRIVILEGES ON DATABASE my_db TO kumar;
+  GRANT
+  postgres=# \q
   ```
 
-  You can also create new user from Shell:
+  You can also use `createuser` to create a new user from your shell:
 
   ```sh
-  createuser --interactive
-  ```
-
-  The output would look like:
-
-  ```txt
-  Enter name of role to add: kumar-alt
+  $ createuser --interactive
+  Enter name of role to add: client_user
   Shall the new role be a superuser? (y/n) n
   Shall the new role be allowed to create databases? (y/n) n
   Shall the new role be allowed to create more new roles? (y/n) n
   ```
 
-- Current shell user is `kumar` (type `whomai` to know your username in shell). Connect to db `my_db` (whose owner is also `kumar`) as:
+- Edit the `pg_hba.conf` file to use `scram-sha-256` authentication method for local Unix socket connections too:
 
   ```sh
-  psql my_db
+  # "local" is for Unix domain socket connections only
+  local   all             all                                     scram-sha-256
+  # IPv4 local connections:
+  host    all             all             127.0.0.1/32            scram-sha-256
+  # IPv6 local connections:
+  host    all             all             ::1/128                 scram-sha-256
+  # Allow replication connections from localhost, by a user with the
+  # replication privilege.
+  local   replication     all                                     peer
+  host    replication     all             127.0.0.1/32            scram-sha-256
+  host    replication     all             ::1/128                 scram-sha-256
   ```
 
-  The **ident** auth automatically matches UNIX usernames with Postgres usernames. See the `/var/lib/pgsql/17/data/pg_ident.conf` file
-
-- List Databases:
+  Restart the `postgresql` service for the change to take effect:
 
   ```sh
+  sudo systemctl restart postgresql       # For Ubuntu/Debian
+  sudo systemctl restart postgresql-19    # For Fedora/RHEL
+  ```
+
+- Now, attempt to connect to your created DB as your created user. If no user provided to `psql`, it is assumed to be same as your hostname (my hostname as well as created DB user name is `kumar`). Similarly, DB name is assumed to same as the user name if not provided. The default values for host and port are `localhost` and `5432`
+
+  ```sh
+  ~
+  $ psql my_db
+  Password for user kumar:
+  psql (19.0)
+  Type "help" for help.
+  ```
+
+- List users and databases to verify what you had created exists in Postgres
+
+  ```sh
+  ~
+  $ psql my_db
+  Password for user kumar:
+  psql (19.0)
+  Type "help" for help.
+
   my_db=# \l
-                                                        List of databases
-    Name    |  Owner   | Encoding | Locale Provider |   Collate   |    Ctype    | ICU Locale | ICU Rules |   Access privileges
-  -----------+----------+----------+-----------------+-------------+-------------+------------+-----------+-----------------------
-  my_db     | kumar    | UTF8     | libc            | en_US.UTF-8 | en_US.UTF-8 |            |           |
-  postgres  | postgres | UTF8     | libc            | en_US.UTF-8 | en_US.UTF-8 |            |           |
-  template0 | postgres | UTF8     | libc            | en_US.UTF-8 | en_US.UTF-8 |            |           | =c/postgres          +
-            |          |          |                 |             |             |            |           | postgres=CTc/postgres
-  template1 | postgres | UTF8     | libc            | en_US.UTF-8 | en_US.UTF-8 |            |           | =c/postgres          +
-            |          |          |                 |             |             |            |           | postgres=CTc/postgres
+                                                      List of databases
+    Name    |  Owner   | Encoding | Locale Provider |   Collate   |    Ctype    | Locale | ICU Rules |   Access privileges
+  -----------+----------+----------+-----------------+-------------+-------------+--------+-----------+-----------------------
+  my_db     | kumar    | UTF8     | libc            | en_US.UTF-8 | en_US.UTF-8 |        |           | =Tc/kumar            +
+            |          |          |                 |             |             |        |           | kumar=CTc/kumar
+  postgres  | postgres | UTF8     | libc            | en_US.UTF-8 | en_US.UTF-8 |        |           |
+  template0 | postgres | UTF8     | libc            | en_US.UTF-8 | en_US.UTF-8 |        |           | =c/postgres          +
+            |          |          |                 |             |             |        |           | postgres=CTc/postgres
+  template1 | postgres | UTF8     | libc            | en_US.UTF-8 | en_US.UTF-8 |        |           | =c/postgres          +
+            |          |          |                 |             |             |        |           | postgres=CTc/postgres
   (4 rows)
-  ```
 
-- List Users:
-
-  ```sql
   my_db=# \du
-                              List of roles
-  Role name |                         Attributes
-  -----------+------------------------------------------------------------
-  kumar     | Superuser
-  kumar-alt |
-  postgres  | Superuser, Create role, Create DB, Replication, Bypass RLS
+                                List of roles
+    Role name  |                         Attributes
+  -------------+------------------------------------------------------------
+  client_user |
+  kumar       | Superuser
+  postgres    | Superuser, Create role, Create DB, Replication, Bypass RLS
+
+  my_db=#
   ```
 
-- List Tables:
+Here are some useful shorthand commands:
 
-  ```sh
-  postgres=# \dt
-  Did not find any relations.
-  ```
+- List Tables: `\dt`
+- Describe table schema: `\d some_table_name`
+- Connect to another database: `\c db_name`
+- Clear screen: `Ctrl + l`
+- Quit: `\q` or `Ctrl d`
+- Show more slash commands: `\?`
 
-- Connect to another database:
+## Installing PgAdmin4
 
-  ```sh
-  my_db=# \c postgres
-  You are now connected to database "postgres" as user "kumar".
-  ```
+> If the current version of your Linux distro is **supported**, THEN ONLY install via PgAdmin repo steps, else install it as a container or use DBeaver instead
 
-- More commands:
+Following the installation instructions from PgAdmin download page [for Ubuntu/Debian (apt)](https://www.pgadmin.org/download/pgadmin-4-apt/) and for [Fedora/RHEL (rpm)](https://www.pgadmin.org/download/pgadmin-4-rpm/):
 
-  - Describe table schema: `\d tablename`
-  - Clear screen: `Ctrl + l`
-  - Quit: `\q` or `Ctrl d`
-  - Show more slash commands: `\?`
+### Installing via PgAdmin repo
 
-## Installing PgAdmin
+Steps for **Ubuntu/Debian**:
 
-Visit the [pgAgmin download page](https://www.pgadmin.org/download/) and refer instructions as per your distro's package manager (`dnf`, `apt` etc)
+```sh
+# Install the public key for the repository (if not done previously)
+curl -fsS https://www.pgadmin.org/static/packages_pgadmin_org.pub | sudo gpg --dearmor --yes -o /etc/apt/keyrings/packages-pgadmin-org.gpg
 
-> If your current version of your distro is supported, then only go ahead with the mentioned installation steps. If not supported, you might not get everything installed as expected
+# Create the repository configuration file:
+sudo tee /etc/apt/sources.list.d/pgadmin4.sources > /dev/null <<EOF
+Types: deb
+URIs: https://ftp.postgresql.org/pub/pgadmin/pgadmin4/apt/$(. /etc/os-release && echo ${UBUNTU_CODENAME:-$VERSION_CODENAME})
+Suites: pgadmin4
+Components: main
+Signed-By: /etc/apt/keyrings/packages-pgadmin-org.gpg
+EOF
 
-### Steps to install `pgadmin4` on Fedora
+# Remove the configuration file used by older versions of these instructions (if present) and update
+sudo rm -f /etc/apt/sources.list.d/pgadmin4.list
+sudo apt update
 
-Following the [pgAdmin download guide for RPM](https://www.pgadmin.org/download/pgadmin-4-rpm/):
+# Install PgAdmin for both desktop and web modes
+sudo apt install pgadmin4
 
-- Uninstall any pgAdmin repo packages that you may already have installed
+# Configure the Apache webserver for pgadmin4-web
+sudo /usr/pgadmin4/bin/setup-web.sh
+```
 
-  ```sh
-  sudo rpm -e pgadmin4-fedora-repo
-  ```
+Steps for **Fedora** (doesn't work for some versions):
 
-- Setup the repository for this set of builds on Fedora
+```sh
+# Uninstall any pgAdmin repo packages that you may already have
+sudo rpm -e pgadmin4-fedora-repo
 
-  ```sh
-  sudo rpm -i https://ftp.postgresql.org/pub/pgadmin/pgadmin4/yum/pgadmin4-fedora-repo-2-1.noarch.rpm
-  ```
+# Set up the PgAdmin repository:
+sudo rpm -i https://ftp.postgresql.org/pub/pgadmin/pgadmin4/yum/pgadmin4-fedora-repo-2-1.noarch.rpm
 
-- Check details of `pgadmin4` package now available to install: `dnf info pgadmin4`
+# Install PgAdmin for both desktop and web modes:
+sudo yum install pgadmin4
 
-  - You might get some **not found errors** in the metadata like I got below when I was on **Fedora 41**:
+# Run the web setup script to configure pgadmin4-web
+sudo /usr/pgadmin4/bin/setup-web.sh
+```
 
-    ```txt
-    pgadmin4                                                                     100% | 625.0   B/s | 584.0   B |  00m01s
-    >>> Status code: 404 for https://ftp.postgresql.org/pub/pgadmin/pgadmin4/yum/fedora/fedora-41-x86_64/repodata/repomd.x
-    >>> Status code: 404 for https://ftp.postgresql.org/pub/pgadmin/pgadmin4/yum/fedora/fedora-41-x86_64/repodata/repomd.x
-    >>> Status code: 404 for https://ftp.postgresql.org/pub/pgadmin/pgadmin4/yum/fedora/fedora-41-x86_64/repodata/repomd.x
-    >>> Status code: 404 for https://ftp.postgresql.org/pub/pgadmin/pgadmin4/yum/fedora/fedora-41-x86_64/repodata/repomd.x
-    >>> Librepo error: Cannot download repomd.xml: Cannot download repodata/repomd.xml: All mirrors were tried
-    ```
+> If you get **404 errors** during the `sudo yum install pgadmin4` step, **do NOT proceed** with the installation as your Fedora version is not available as supported in the official repo. So remove the repo and install PgAdmin as a container
 
-    You can visit `https://ftp.postgresql.org/pub/pgadmin/pgadmin4/yum/fedora/fedora-41-x86_64` to confirm there are no entries available or either the page doesn't exist for Fedora 41 files; but they do exist for a lower version at `https://ftp.postgresql.org/pub/pgadmin/pgadmin4/yum/fedora/fedora-40-x86_64`. So you'll have to manually edit the repo file as `sudo nano /etc/yum.repos.d/pgadmin4.repo` and replace the `baseurl` with the valid url
+#### Installing PgAdmin as Container in Fedora
 
-  - Also in that `pdadmin4` packages available output, you might have more than one packages named `pgadmin4`. This is because Fedora maintains it's own `pgadmin4` package in it's repositories, but we want to install the one provided by our newly added `pgadmin4.repo` and set it as the highest priority one. It's also better to disable the `padmin4` package from fedora and it's update repositories
+To install PgAdmin as a [`dpage/pgadmin4`](https://hub.docker.com/r/dpage/pgadmin4/) **container** available from DockerHub, I'm setting it up via `podman` (you can use Docker too):
 
-  - So finally, our `/etc/yum.repos.d/pgadmin4.repo` file would look like:
+```sh
+# Remove the pgAdmin repo
+$ sudo dnf remove pgadmin4
 
-    ```sh
-    [pgAdmin4]
-    name=pgadmin4
-    #baseurl=https://ftp.postgresql.org/pub/pgadmin/pgadmin4/yum/fedora/fedora-$releasever-$basearch
-    enabled=1
-    repo_gpgcheck=1
-    gpgcheck=1
-    gpgkey=file:///etc/pki/rpm-gpg/PGADMIN_PKG_KEY
-    # our changes:
-    baseurl=https://ftp.postgresql.org/pub/pgadmin/pgadmin4/yum/fedora/fedora-40-x86_64
-    priority=1
-    ```
+# Create a persistent data folder and verify it
+$ mkdir -p ~/.local/share/pgadmin4-data
+$ ls -ld ~/.local/share/pgadmin4-data
+drwxr-xr-x@ - kumar 27 Nov 01:20 /home/kumar/.local/share/pgadmin4-data
 
-  - To disable the `pdamin4` coming from Fedora's repositories, add below line at the end of each entry within the repo files `/etc/yum.repos.d/fedora.repo` and `/etc/yum.repos.d/fedora-updates.repo`:
+# Configure and run the container. Replace the email, password values with your own
+$ podman run -d \
+  --name pgadmin4 \
+  -p 5050:80 \
+  -v ~/.local/share/pgadmin4-data:/var/lib/pgadmin:Z,U \
+  -e "PGADMIN_DEFAULT_EMAIL=sample@abc.com" \
+  -e "PGADMIN_DEFAULT_PASSWORD=abcd123" \
+  docker.io/dpage/pgadmin4
 
-    ```sh
-    excludepkgs=pgadmin4*
-    ```
+# Verify the container is up
+$ podman ps
+CONTAINER ID  IMAGE                            COMMAND     CREATED        STATUS        PORTS                          NAMES
+7d0189dd55c4  docker.io/dpage/pgadmin4:latest              2 minutes ago  Up 2 minutes  0.0.0.0:5050->80/tcp, 443/tcp  pgadmin4
 
-  - Refresh the package manager's cache:
+# Enable user lingering for automatic startup (lets systemd service run even when logged out)
+$ loginctl enable-linger "$USER"
+$ loginctl show-user "$USER" --property=Linger
+Linger=yes
 
-    ```sh
-    dnf clean all
-    dnf makecache
-    ```
+# Remove the ad-hoc podman run container first so systemd owns it cleanly
+$ podman stop pgadmin4 && podman rm pgadmin4
+pgadmin4
+pgadmin4
+# Create a Quadlet unit file for auto-start (manages pgAdmin4 automatically with systemd)
+$ mkdir -p ~/.config/containers/systemd
+$ cat <<'EOF' > ~/.config/containers/systemd/pgadmin4.container
+[Unit]
+Description=pgAdmin 4 web interface
+After=network-online.target
 
-- Install pgAdmin for both desktop and web modes (might ask to import keys)
+[Container]
+Image=docker.io/dpage/pgadmin4:latest
+ContainerName=pgadmin4
+PublishPort=5050:80
+Volume=%h/.local/share/pgadmin4-data:/var/lib/pgadmin:Z,U
+Environment=PGADMIN_DEFAULT_EMAIL=admin@example.com
+Environment=PGADMIN_DEFAULT_PASSWORD=ChangeMe123!
 
-  ```sh
-  sudo yum install pgadmin4
-  ```
+[Service]
+Restart=always
 
-- Run the web setup script to configure the system to run in web mode:
+[Install]
+WantedBy=default.target
+EOF
+$ systemctl --user daemon-reload
+$ systemctl --user start pgadmin4.service
 
-  ```sh
-  # Would ask for email and password
-  sudo /usr/pgadmin4/bin/setup-web.sh
-  ```
+# Verify the systemd configured pgadmin4 service is running
+$ systemctl --user status pgadmin4
+● pgadmin4.service - pgAdmin 4 web interface
+     Loaded: loaded (/home/kumar/.config/containers/systemd/pgadmin4.container; generated)
+    Drop-In: /usr/lib/systemd/user/service.d
+             └─10-timeout-abort.conf
+     Active: active (running) since Fri 2026-11-27 01:28:53 IST; 11s ago
+ Invocation: e06b804fc2674b388bc89978e57b70eb
+   Main PID: 53112 (conmon)
+      Tasks: 9 (limit: 37387)
+     Memory: 249.9M (peak: 252.9M)
+        CPU: 8.873s
+     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/pgadmin4.service
+             ├─libpod-payload-e97ed09dfb17efb9fffed1017a20a12d91f4450cb31d21b49b1403579ccc7713
+             │ ├─53114 /venv/bin/python3-cap /venv/bin/gunicorn --limit-request-line 8190 --limit-request-fields 100 --limit-request-field_size 8190 --timeout 86400 --bind "[::]:80" -w 1 --threads 25 --access-logfile - -c gunicorn_confi>
+             │ ├─53238 /usr/libexec/postfix/master -w
+             │ ├─53239 pickup -l -t unix -u
+             │ ├─53240 qmgr -l -t unix -u
+             │ └─53257 /venv/bin/python3-cap /venv/bin/gunicorn --limit-request-line 8190 --limit-request-fields 100 --limit-request-field_size 8190 --timeout 86400 --bind "[::]:80" -w 1 --threads 25 --access-logfile - -c gunicorn_confi>
+             └─runtime
+               ├─53109 /usr/bin/pasta --config-net -t 5050-5050:80-80 --dns-forward 169.254.1.1 -u none -T none -U none --no-map-gw --quiet --map-guest-addr 169.254.1.2 --netns /run/user/1000/netns/netns-c6aa4e86-209a-af78-4695-a752a19f>
+               └─53112 /usr/bin/conmon --api-version 1 -c e97ed09dfb17efb9fffed1017a20a12d91f4450cb31d21b49b1403579ccc7713 -u e97ed09dfb17efb9fffed1017a20a12d91f4450cb31d21b49b1403579ccc7713 -r /usr/bin/crun -b /home/kumar/.local/share/>
+
+$ podman ps
+CONTAINER ID  IMAGE                            COMMAND     CREATED         STATUS         PORTS                          NAMES
+e97ed09dfb17  docker.io/dpage/pgadmin4:latest              22 seconds ago  Up 23 seconds  0.0.0.0:5050->80/tcp, 443/tcp  pgadmin4
+```
 
 ---
 

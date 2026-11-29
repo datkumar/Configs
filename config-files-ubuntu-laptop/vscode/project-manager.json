@@ -1,30 +1,42 @@
 [
 	{
+		"name": "Configs",
 		"fullPath": "/home/kumar/Desktop/Dev/Configs",
-		"name": "Configs"
+		"icon": "$(git-branch)"
 	},
 	{
+		"name": "code-journal",
 		"fullPath": "/home/kumar/Desktop/Dev/code-journal",
-		"name": "code-journal"
+		"icon": "$(git-branch)"
 	},
 	{
-		"fullPath": "/home/kumar/Desktop/Dev/datkumar.github.io",
-		"name": "datkumar.github.io"
-	},
-	{
+		"name": "datkumar",
 		"fullPath": "/home/kumar/Desktop/Dev/datkumar",
-		"name": "datkumar"
+		"icon": "$(git-branch)"
 	},
 	{
+		"name": "datkumar.github.io",
+		"fullPath": "/home/kumar/Desktop/Dev/datkumar.github.io",
+		"icon": "$(git-branch)"
+	},
+	{
+		"name": "kitchen-docs",
 		"fullPath": "/home/kumar/Desktop/Dev/kitchen-docs",
-		"name": "kitchen-docs"
+		"icon": "$(git-branch)"
 	},
 	{
+		"name": "threadit",
 		"fullPath": "/home/kumar/Desktop/Dev/threadit",
-		"name": "threadit"
+		"icon": "$(git-branch)"
 	},
 	{
+		"name": "vocab-app",
+		"fullPath": "/home/kumar/Desktop/Dev/vocab-app",
+		"icon": "$(git-branch)"
+	},
+	{
+		"name": "vocab-site",
 		"fullPath": "/home/kumar/Desktop/Dev/vocab-site",
-		"name": "vocab-site"
+		"icon": "$(git-branch)"
 	}
 ]

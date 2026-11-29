@@ -22,7 +22,7 @@ Referring the [First-Time Git Setup](https://git-scm.com/book/en/v2/Getting-Star
 
 - To verify, you can view your global git config as: `git config list --global`. Your global git config is stored in `~/.gitconfig` file
 
-You can also refer my git config in the `.gitconfig` file
+You can also refer my git configuration in the `.gitconfig` file from the backed-up folder
 
 ### More about Git config
 
@@ -62,7 +62,6 @@ In total there are 4 levels where the Git config can be stored. For the same var
   ```
 
   Your keys would be saved in the `~/.ssh/` folder and the pair would be named like:
-
   - `keyname` for private key
   - `keyname.pub` for the public key
 
@@ -166,3 +165,31 @@ git rebase origin/MAIN
 # To resolve this and sync your local DEV with origin/DEV, overwrite the remote with:
 git push --force-with-lease origin DEV
 ```
+
+---
+
+## Lazygit
+
+A simple terminal UI for git commands. As per their [installation steps](https://github.com/jesseduffield/lazygit?tab=readme-ov-file#installation)
+
+- Installing on Fedora:
+
+  ```sh
+  sudo dnf copr enable dejan/lazygit
+  sudo dnf install lazygit
+  ```
+
+- Installing on Debian/Ubuntu:
+
+  ```sh
+  cd ~/Downloads
+
+  LAZYGIT_VERSION=$(curl -s "https://api.github.com/repos/jesseduffield/lazygit/releases/latest" | \grep -Po '"tag_name": *"v\K[^"]*')
+  curl -Lo lazygit.tar.gz "https://github.com/jesseduffield/lazygit/releases/download/v${LAZYGIT_VERSION}/lazygit_${LAZYGIT_VERSION}_Linux_x86_64.tar.gz"
+
+  tar xf lazygit.tar.gz lazygit
+
+  sudo install lazygit -D -t /usr/local/bin/
+
+  lazygit --version
+  ```

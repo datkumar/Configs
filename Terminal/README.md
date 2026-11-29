@@ -47,7 +47,7 @@ Instead of just one `.zshrc` file, you can separate your ZSH config into these f
 | `~/.zshrc`    | Loaded in non-login interactive shell, such as when you open the terminal. Used to store aliases, shell prompt, load plugins or functions, some UI tweaks etc. |
 | `~/.zprofile` | Loaded only ONCE per session in your login shell. Used for session setup (like example SSH stuff), starting services etc.                                      |
 
-You can refer my `.zshrc` and `.zshenv` config files
+You can refer my `.zshrc` and `.zshenv` config files from the backed-up folder
 
 <br>
 
@@ -123,7 +123,7 @@ Following the [Linux install](https://wezterm.org/install/linux.html) instructio
 
   It is installed as `~/.terminfo/w/wezterm`
 
-- Refer my `~/.wezterm.lua` config file and their [Configuration page](https://wezterm.org/config/files.html) for more info
+- Refer my `~/.wezterm.lua` config file from the backed-up folder and their [Configuration docs](https://wezterm.org/config/files.html) for more info
 
 ---
 
@@ -160,7 +160,7 @@ Following the [Linux install](https://wezterm.org/install/linux.html) instructio
   disabled = true
   ```
 
-  You can refer my `starship.toml` file and their [Configuration page](https://starship.rs/config/) for more info
+  You can refer my `starship.toml` file from the backed-up folder and their [Configuration page](https://starship.rs/config/) for more info
 
 ---
 
