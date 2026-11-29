@@ -44,9 +44,9 @@ alias set-brightness="ddcutil setvcp 10"
 alias bright++="ddcutil setvcp 10 + 5"
 alias bright--="ddcutil setvcp 10 - 5"
 # Set brightness to zero after 7PM
-if [[ $(date +"%H") -ge 19 ]]; then
-  set-brightness 0
-fi
+# if [[ $(date +"%H") -ge 19 ]]; then
+#   set-brightness 0
+# fi
 
 # Development aliases:
 # alias c="code"
@@ -73,32 +73,28 @@ source $HOME/.zsh_plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 eval "$(zoxide init zsh)"
 
 # -------------------------------------------------------------
-# SSH Agent Setup
+# Fast SSH Agent Setup
 # -------------------------------------------------------------
+# Path to a tiny file where we save the background agent's connection details
 SSH_ENV="$HOME/.ssh/agent-env"
 
-# Try to source the file from a previous session first
+# If that file already exists from an earlier terminal tab, load those settings into this tab
 if [ -f "$SSH_ENV" ]; then
   . "$SSH_ENV" > /dev/null
 fi
 
-# If variables from the file were not valid, or the file didn't exist,
-# start a new agent
+# Check if the agent is actually running (is the address empty OR is the socket file missing?)
 if [ -z "$SSH_AUTH_SOCK" ] || [ ! -S "$SSH_AUTH_SOCK" ]; then
+  # Start a fresh background ssh-agent and apply its output to the current terminal
   eval "$(ssh-agent -s)" > /dev/null
-
-  # Save the new variables to the file
-  echo "SSH_AUTH_SOCK=$SSH_AUTH_SOCK" > "$SSH_ENV"
-  echo "SSH_AGENT_PID=$SSH_AGENT_PID" >> "$SSH_ENV"
+  # Save the new agent's address (SOCK) and process ID (PID) so future tabs can reuse it
+  {
+    echo "export SSH_AUTH_SOCK=$SSH_AUTH_SOCK"
+    echo "export SSH_AGENT_PID=$SSH_AGENT_PID"
+  } > "$SSH_ENV"
+  # Lock down the file permissions so only your user account can read/write it
   chmod 600 "$SSH_ENV"
 fi
-
-# Add your key if it's not already loaded
-# The `ssh-add -l` command is quiet, so it won't clutter your terminal
-if ! ssh-add -l > /dev/null 2>&1; then
-  ssh-add ~/.ssh/id_ed25519
-fi
-
 
 # -------------------------------------------------------------
 # Completions
@@ -139,8 +135,14 @@ zmodload zsh/zprof
 # Dynamic Tooling (Moved from .zshenv)
 # -------------------------------------------------------------
 
-
 # SDKMAN! 
-[[ -s "$SDKMAN_DIR/bin/sdkman-init.sh" ]] && source "$SDKMAN_DIR/bin/sdkman-init.sh"
+[[ -s "$SDKMANDIR/bin/sdkman-init.sh" ]] && source "$SDKMAN_DIR/bin/sdkman-init.sh"
 
+# fnm (Fast Node Manager)
+export FNM_DIR="$HOME/.local/share/fnm"
+if [[ -d "$FNM_DIR" ]]; then
+  path=("$FNM_DIR" $path)
+  export PATH
+  eval "$(fnm env --use-on-cd --shell zsh)"
+fi
 

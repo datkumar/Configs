@@ -9,7 +9,8 @@ export LANG=en_US.UTF-8
 
 # For Sway Compatibility:
 export XDG_SESSION_TYPE=wayland
-export QT_QPA_PLATFORM=wayland
+# export QT_QPA_PLATFORM=wayland
+export QT_QPA_PLATFORM=xcb
 
 
 # Preferred Editor per environment
@@ -22,35 +23,13 @@ fi
 # ---------------------------------------------
 #  Dev Stuff
 # ---------------------------------------------
-# Tool Version Managers & User-Specific Bins should generally come first
-# And after it, Language-Specific Environment Variables and their Binaries
-# Then the various SDKs
-
-# fnm (Fast Node Manager) setup
+# fnm (Fast Node Manager) directory
 export FNM_DIR="$HOME/.local/share/fnm"
+# Run "fnm install --lts" and "fnm use lts-latest" now-n-then to keep Node version updated
 
-# fnm setup
-if [[ -d "$FNM_DIR" ]]; then
-  export PATH="$FNM_DIR:$PATH"
-  eval "$(fnm env --use-on-cd --shell zsh)"
-fi
-
-
-# pnpm  
+# pnpm directory
 # Might have to set: pnpm config set global-bin-dir "$HOME/.local/share/pnpm"
 export PNPM_HOME="$HOME/.local/share/pnpm"
-
-# pnpm
-export PNPM_HOME='/home/kumar/.local/share/pnpm'
-case ":$PATH:" in
-  ":$PNPM_HOME/bin:"*) ;;
-  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
-esac
-# pnpm end
-
-
-# Android SDKs
-export ANDROID_HOME="$HOME/Android/Sdk"
 
 # Go
 export GOROOT="/usr/local/go"
@@ -58,23 +37,25 @@ export GOPATH="$HOME/go"
 export GOBIN="$GOPATH/bin"
 export GOPROXY="https://proxy.golang.org,direct"
 
+# Android SDKs
+export ANDROID_HOME="$HOME/Android/Sdk"
 
-# Rust
-[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
-
-# Deno
-[ -f "$HOME/.deno/env" ] && . "$HOME/.deno/env"
-
-
-# uv 'dev-tools' virtual environment's binaries
-#[ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env" 
-#export PATH="$HOME/.venvs/dev-tools/bin:$PATH"
-
-# SDKMAN! (must stay at the bottom)
+# SDKMAN! directory
 export SDKMAN_DIR="$HOME/.sdkman"
 
+# Rust (cargo)
+[ -f "HOME/.cargo/env" ] && . "HOME/.cargo/env"
+
+# Deno
+[ -f "HOME/.deno/env" ] && . "HOME/.deno/env"
+
+
+##uv 'dev-tools' virtual environment's binaries
+#[ -f "HOME/.local/bin/env"]&&."HOME/.local/bin/env" 
+#export PATH="HOME/.venvs/dev-tools/bin:PATH"
+
 # ---------------------------------------------
-# PATH SETUP:
+# Single clean PATH construction:
 
 # Reset PATH to a clean system baseline first
 export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin"
@@ -82,25 +63,33 @@ export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/g
 # Basic Static PATH construction i.e. No $(...) or dynamic commands here
 typeset -U path PATH
 path=(
+  # User's local binaries
   "$HOME/.local/bin"
-  # PNPM
+  # PNPM binary and packages
+  "$PNPM_HOME/bin"
   "$PNPM_HOME"
+  # FNM default "node" installation location
+  "$FNM_DIR/aliases/default/bin"
   # Go
   "$GOROOT/bin" 
   "$GOBIN"
-  # Lua
-  "$HOME/.luarocks/bin"
-  # uv virtual env.
+  # Rust
+  "$HOME/.cargo/bin"
+  # uv 'dev-tools' virtual environment's binaries
   "$HOME/.venv-global/my-dev/bin"
-  # Android: tools, emulator, studio
+  # Android Emulator, Platform tools, Android Studio
   "$ANDROID_HOME/emulator" 
   "$ANDROID_HOME/platform-tools" 
   "$HOME/.local/share/JetBrains/Toolbox/apps/android-studio/bin"
   # Flutter
   "$HOME/FlutterSdk/flutter/bin"
-  "$HOME/FlutterSdk/flutter/bin"
   # Append all above to existing PATH
   $path
 )
 export PATH
+
+# ---------------------------------------------
+# Dynamic Tool Managers (After PATH is set)
+# ---------------------------------------------
+
 
