@@ -99,10 +99,12 @@ fnm uninstall 22
 
   ```sh
   # Install npm packages globally
-  pnpm add -g typescript eslint prettier neovim tree-sitter-cli @mermaid-js/mermaid-cli pyright
+  pnpm add -g typescript neovim tree-sitter-cli
   # Verify by listing global packages
   pnpm ls -g
   ```
+
+  <!-- eslint prettier @mermaid-js/mermaid-cli pyright -->
 
 - Handy `npm` vs `pnpm` commands
 

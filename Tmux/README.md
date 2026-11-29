@@ -22,9 +22,9 @@ If `tmux` isn't found, refer their [Installation page](https://github.com/tmux/t
   - [tmux-continuum](https://github.com/tmux-plugins/tmux-continuum): Automate the saving and restoring of sessions from disk
   - [tmux-yank](https://github.com/tmux-plugins/tmux-yank): Copy your highlighted text to clipboard
 
-You can also refer [my `.tmux.config` file](https://github.com/datkumar/Configs/blob/main/config-files/.tmux.conf)
-
 Check out [awesome-tmux](https://github.com/rothgar/awesome-tmux) for more resources
+
+> You can also refer my `.tmux.config` file in the backup folders
 
 ### Loading your updated config
 

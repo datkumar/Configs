@@ -14,7 +14,7 @@
     "sway/workspaces",
     "custom/media",
     "sway/mode",
-    "sway/scratchpad"
+    "sway/scratchpad",
   ],
   "modules-center": ["clock"],
   "modules-right": [
@@ -25,7 +25,8 @@
     "cpu",
     "pulseaudio",
     "custom/brightness",
-    "custom/nightlight"
+    "custom/power",
+    "custom/nightlight",
   ],
 
   "sway/workspaces": {
@@ -41,8 +42,8 @@
       "5": "",
       "6": "",
       "urgent": "",
-      "default": "󰓩"
-    }
+      "default": "󰓩",
+    },
   },
 
   "clock": {
@@ -59,16 +60,16 @@
         "days": "<span color='#bfbfbb'><b>{}</b></span>",
         "weeks": "<span color='#8debc1'>w{}</span>",
         "weekdays": "<span color='#52aeeb'>{}</span>",
-        "today": "<span color='#fff129'><b><u>{}</u></b></span>"
-      }
+        "today": "<span color='#fff129'><b><u>{}</u></b></span>",
+      },
     },
     "actions": {
       "on-click-right": "mode",
       "on-click-forward": "tz_up",
       "on-click-backward": "tz_down",
       "on-scroll-up": "shift_up",
-      "on-scroll-down": "shift_down"
-    }
+      "on-scroll-down": "shift_down",
+    },
   },
 
   "cpu": {
@@ -77,8 +78,8 @@
     "states": {
       "good": 0,
       "moderate": 50,
-      "bad": 80
-    }
+      "bad": 80,
+    },
   },
 
   "memory": {
@@ -89,22 +90,22 @@
     "states": {
       "good": 0,
       "moderate": 50,
-      "bad": 80
-    }
+      "bad": 80,
+    },
   },
 
   "network": {
     "interval": 2,
     "on-click": "nm-connection-editor",
     "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
-    "format": "<span color='#42e82c'> {bandwidthDownBytes}</span>  <span color='#f28735'> {bandwidthUpBytes}</span>",
-    "format-wifi": "{icon} {essid}  <span color='#42e82c'> {bandwidthDownBytes}</span>  <span color='#f28735'> {bandwidthUpBytes}</span>",
-    "format-ethernet": "󰈀 Eth  <span color='#42e82c'> {bandwidthDownBytes}</span>  <span color='#f28735'> {bandwidthUpBytes}</span>",
-    "format-disconnected": "<span color='#f2633f'> Disconnected</span>",
+    "format": "<span color='#9ef739'> {bandwidthDownBytes}</span>  <span color='#fc954c'> {bandwidthUpBytes}</span>",
+    "format-wifi": "{icon} {essid}  <span color='#9ef739'> {bandwidthDownBytes}</span>  <span color='#fc954c'> {bandwidthUpBytes}</span>",
+    "format-ethernet": "󰈀 Eth  <span color='#9ef739'> {bandwidthDownBytes}</span>  <span color='#fc954c'> {bandwidthUpBytes}</span>",
+    "format-disconnected": "<span> Disconnected</span>",
     "tooltip-format": "Download Speed:\t{bandwidthDownBytes}\nUpload Speed:\t{bandwidthUpBytes}\nInterface name:\t{ifname}\nIP Address:\t{ipaddr}",
     "tooltip-format-wifi": "Wi-Fi SSID:\t{essid}\nDownload Speed:\t{bandwidthDownBytes}\nUpload Speed:\t{bandwidthUpBytes}\nInterface name:\t{ifname}\nIP Address:\t{ipaddr}\nSig. Strength:\t{signalStrength}%",
     "tooltip-format-ethernet": "Ethernet Connected 󰈀\nDownload Speed:\t{bandwidthDownBytes}\nUpload Speed:\t{bandwidthUpBytes}\nInterface name:\t{ifname}\nIP Address:\t{ipaddr}",
-    "tooltip-format-disconnected": "No Network Connection"
+    "tooltip-format-disconnected": "No Network Connection",
   },
 
   "custom/brightness": {
@@ -116,7 +117,7 @@
     "interval": 2,
     "on-click": "$HOME/scripts/waybar/monitor-brightness.py +5 && pkill -RTMIN+9 waybar",
     "on-click-right": "$HOME/scripts/waybar/monitor-brightness.py -5 && pkill -RTMIN+9 waybar",
-    "signal": 9
+    "signal": 9,
   },
 
   "custom/nightlight": {
@@ -125,7 +126,7 @@
     "return-type": "json",
     "interval": 10,
     "signal": 5,
-    "tooltip": true
+    "tooltip": true,
   },
 
   "bluetooth": {
@@ -141,7 +142,7 @@
     "tooltip-format-enumerate-connected": " - {device_alias} ({device_battery_percentage}%)",
     "tooltip-format-no-controller": "No BT controller found",
     "on-click": "blueman-manager",
-    "on-click-right": "$HOME/scripts/waybar/bt-toggle.sh"
+    "on-click-right": "$HOME/scripts/waybar/bt-toggle.sh",
   },
 
   "pulseaudio": {
@@ -156,14 +157,14 @@
       "phone": "",
       "portable": "",
       "car": "",
-      "default": ["", "", ""]
+      "default": ["", "", ""],
     },
     "format": "{icon} {volume}%{format_source}",
     "format-bluetooth": "{icon} {volume}%{format_source}",
     "format-bluetooth-muted": "󰂲{icon}{format_source}",
     "format-muted": " {format_source}",
-    "format-source": " <span color='#c95353'>  {volume}%</span>", // space added before
-    "format-source-muted": "" // hide when off
+    "format-source": " <span color='#e39791'>  {volume}%</span>", // space added before
+    "format-source-muted": "", // hide when off
   },
 
   // Controlled via script: $HOME/scripts/waybar/mediaplayer.py
@@ -177,25 +178,33 @@
     "max-length": 50,
     "format-icons": {
       // Optional: You can leave this empty or remove it entirely
-      "default": ""
+      "default": "",
     },
     "on-click": "playerctl play-pause",
     "on-click-right": "playerctl next",
     "on-scroll-down": "playerctl previous",
-    "on-scroll-up": "playerctl previous"
+    "on-scroll-up": "playerctl previous",
+  },
+
+  "custom/power": {
+    "exec": "$HOME/scripts/waybar/power-info.py",
+    "tooltip": true,
+    "interval": 2,
+    "return-type": "json",
+    "format": "{}",
   },
 
   // System tray for apps like Blueman, volume, notifications
   "tray": {
     // "icon-size": 21,
-    "spacing": 10
+    "spacing": 10,
   },
 
   // ================ UNUSED MODULES IDK ================
 
   // Shows current Sway mode (e.g., resize mode).
   "sway/mode": {
-    "format": "<span style'italic'>{}</span>"
+    "format": "<span style'italic'>{}</span>",
   },
 
   // Shows how many windows are hidden in the scratchpad
@@ -204,7 +213,7 @@
     "show-empty": false,
     "format-icons": ["", ""],
     "tooltip": true,
-    "tooltip-format": "{app}: {title}"
+    "tooltip-format": "{app}: {title}",
   },
 
   // Shows thermal info
@@ -214,7 +223,7 @@
     "critical-threshold": 80,
     // "format-critical": "{temperatureC}°C {icon}",
     "format": "{temperatureC}°C {icon}",
-    "format-icons": ["", "", ""]
+    "format-icons": ["", "", ""],
   },
 
   // Shows Caps Lock, Num Lock, layout indicators
@@ -224,8 +233,8 @@
     "format": "{name} {icon}",
     "format-icons": {
       "locked": "",
-      "unlocked": ""
-    }
+      "unlocked": "",
+    },
   },
 
   // Music Player Daemon
@@ -236,24 +245,24 @@
     "unknown-tag": "N/A",
     "interval": 2,
     "consume-icons": {
-      "on": " "
+      "on": " ",
     },
     "random-icons": {
       "off": "<span color=\"#f53c3c\"></span> ",
-      "on": " "
+      "on": " ",
     },
     "repeat-icons": {
-      "on": " "
+      "on": " ",
     },
     "single-icons": {
-      "on": "1 "
+      "on": "1 ",
     },
     "state-icons": {
       "paused": "",
-      "playing": ""
+      "playing": "",
     },
     "tooltip-format": "MPD (connected)",
-    "tooltip-format-disconnected": "MPD (disconnected)"
+    "tooltip-format-disconnected": "MPD (disconnected)",
   },
 
   // Indicates whether your screen blanking is paused (useful when watching videos)
@@ -261,7 +270,7 @@
     "format": "{icon}",
     "format-icons": {
       "activated": "",
-      "deactivated": ""
-    }
-  }
+      "deactivated": "",
+    },
+  },
 }

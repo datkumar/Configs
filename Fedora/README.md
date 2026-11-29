@@ -144,8 +144,7 @@ sudo dnf install -y \
   wget curl git zsh tmux python3 \
   gcc-c++ clang clang-tools-extra make cmake zip unzip \
   pkg-config bzip2-devel zlib-devel libicu-devel boost-devel \
-  fzf fd-find bat jq eza ripgrep zoxide lua lua-devel \
-  libbz2-dev libz-dev libicu-dev neovim \
+  fzf fd-find bat jq eza ripgrep zoxide lua lua-devel sqlite \
   openssl openssl-devel gnome-keyring seahorse testdisk \
   fastfetch btop htop hwinfo info xxd nmap ddcutil dmidecode piper \
   pdftk texlive-scheme-full texlive-chktex texstudio \

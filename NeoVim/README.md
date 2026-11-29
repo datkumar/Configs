@@ -1,9 +1,9 @@
 # NeoVim <img alt="NeoVim" src="../assets/neovim.svg" height="28">
 
 - [NeoVim ](#neovim-)
-  - [Lua setup ](#lua-setup-)
+  - [Install Lua and LuaRocks (optional) ](#install-lua-and-luarocks-optional-)
     - [Install `lua` and it's development headers](#install-lua-and-its-development-headers)
-    - [Set up LuaRocks](#set-up-luarocks)
+    - [Install LuaRocks](#install-luarocks)
   - [Install NeoVim ](#install-neovim-)
     - [Build Neovim from source (recommended)](#build-neovim-from-source-recommended)
     - [Upgrading NeoVim from source](#upgrading-neovim-from-source)
@@ -11,13 +11,24 @@
 
 ---
 
-## Lua setup <img alt="Lua" src="../assets/lua.svg"  height="25">
+## Install Lua and LuaRocks (optional) <img alt="Lua" src="../assets/lua.svg"  height="25">
 
-For LazyVim, we need to set up `lua` and `luarocks` (the package manager for Lua modules)
+> **Note:** NeoVim bundles its own built-in Lua runtime **LuaJIT**, so **neither system `lua` nor `luarocks` is required** for NeoVim or LazyVim. Only follow this section if you need standalone Lua development on your system or use _certain plugins_ that explicitly requires LuaRocks.
+
+If you **skip** this section, disable LuaRocks checks in your `lazy.nvim` config (`lua/config/lazy.lua`) to prevent `:checkhealth` warnings:
+
+```lua
+require("lazy").setup({
+  -- ... your other config
+  rocks = { enabled = false },
+})
+```
+
+These are the steps to set up `lua` and `luarocks` (the package manager for Lua modules):
 
 ### Install `lua` and it's development headers
 
-- Check if `lua` and the development variant of that package is installed:
+- Check if `lua` and its development headers are installed:
 
   ```sh
   # Check installed lua version (if any)
@@ -27,19 +38,19 @@ For LazyVim, we need to set up `lua` and `luarocks` (the package manager for Lua
   # If installed, output should mention files like: "/usr/include/lua.h", "/usr/include/lua.hpp"
   ```
 
-- If not installed, install it as below. The Ubuntu command referred from [this guide](https://innovativeinnovation.github.io/ubuntu-setup/lua/)
+- If not installed, install `lua` as below. The Ubuntu command is referred from [this guide](https://innovativeinnovation.github.io/ubuntu-setup/lua/). Then, verify that `lua` is installed as shown in earlier step
+
+  > On **Fedora**, the default `lua` package tracks newer Lua releases such as **Lua 5.5**, which breaks older LuaRocks versions so you might have to install the `compat-lua` packages
 
   ```sh
-  # For Ubuntu/Debian (apt):
+  # For Ubuntu/Debian (apt)
   sudo apt install -y lua5.4 liblua5.4-dev
-  # For Fedora (dnf):
-  sudo dnf install -y lua lua-devel
+  # For Fedora (dnf)
+  sudo dnf install -y lua lua-devel   # OR "compat-lua" "compat-lua-devel"
   sudo updatedb
   ```
 
-  Verify that `lua` is installed via the previous step
-
-### Set up LuaRocks
+### Install LuaRocks
 
 Following the [LuaRocks install guide](https://luarocks.org/#quick-start):
 
@@ -58,7 +69,7 @@ Following the [LuaRocks install guide](https://luarocks.org/#quick-start):
 - Run the configuration script:
 
   ```sh
-  # To view optional arguments
+  # View optional arguments if needed
   ./configure --help
   # Run the script
   ./configure
@@ -66,7 +77,7 @@ Following the [LuaRocks install guide](https://luarocks.org/#quick-start):
   ./configure --lua-version=5.4 --with-lua-include=/usr/include
   ```
 
-  It's output would look something like:
+  It's output would look something like below:
 
   ```txt
   Configuring LuaRocks version 3.13.0...
@@ -96,23 +107,22 @@ Following the [LuaRocks install guide](https://luarocks.org/#quick-start):
   make && sudo make install
   ```
 
-- Install a `luarocks` module to test it out:
+- Test installing a module like `luasocket` (use `--local` to avoid polluting system directories with `sudo`):
 
   ```sh
-  sudo luarocks install luasocket
+  luarocks install --local luasocket
   ```
 
-- Check if the module gets detected and imported properly:
+- Verify that Lua detects the module:
 
   ```sh
-  lua
-
+  $ lua
   Lua 5.3.5 Copyright (C) 1994-2018 Lua.org, PUC-Rio
   > require "socket"
   ```
 
-  The output should look something like: `table: 0x5584a1343f70 /usr/local/share/lua/5.4/socket.lua`. Press `Ctrl d` to exit the `lua` interpreter
-  - If you get error like `module 'socket' not found`, you need to add LuaRocks paths to your Shell config. Note down the output of `luarocks path` in your terminal. Or, for a better output:
+  The output should show a path ending in `socket.lua`. Press `Ctrl d` to exit the interpreter
+  - If you get error like `module 'socket' not found`, you need to add LuaRocks paths to your Shell profile (`~/.zshrc` or `~/.bashrc`). Inspect the exact paths first:
 
     ```sh
     luarocks path
@@ -121,12 +131,13 @@ Following the [LuaRocks install guide](https://luarocks.org/#quick-start):
     echo "$LUA_CPATH"
     ```
 
+  - Append the paths from output into yuor shell profile:
   - Only append the `luarocks` specific entries to your existing `PATH`. Copy `LUA_PATH`, `LUA_CPATH` as-it-is. So finally, the lines to add in your shell profile file (`~/.zshrc` or `~/.bashrc`) would be like:
 
     ```sh
     export PATH="$PATH:$HOME/.luarocks/bin:/usr/local/bin"
-    export LUA_PATH="\$LUA_PATH:$HOME/.luarocks/share/lua/5.4/?.lua;$HOME/.luarocks/share/lua/5.4/?/init.lua;/usr/local/share/lua/5.4/?.lua;/usr/local/share/lua/5.4/?/init.lua"
-    export LUA_CPATH="$LUA_CPATH:$HOME/.luarocks/lib/lua/5.4/?.so;/usr/local/lib/lua/5.4/?.so"
+    export LUA_PATH="\$LUA_PATH;$HOME/.luarocks/share/lua/5.4/?.lua;$HOME/.luarocks/share/lua/5.4/?/init.lua;/usr/local/share/lua/5.4/?.lua;/usr/local/share/lua/5.4/?/init.lua;;"
+    export LUA_CPATH="$LUA_CPATH;$HOME/.luarocks/lib/lua/5.4/?.so;/usr/local/lib/lua/5.4/?.so;;"
     ```
 
 ---
@@ -135,7 +146,7 @@ Following the [LuaRocks install guide](https://luarocks.org/#quick-start):
 
 From the [Linux section of their Installation](https://github.com/neovim/neovim/blob/master/INSTALL.md#linux):
 
-You can install via your distro's **package manager**, but it might not be latest:
+You can install `neovim` package via your distro's **package manager**, but it is often NOT the latest version:
 
 ```sh
 # Ubuntu (apt)
@@ -148,26 +159,25 @@ sudo dnf install -y neovim python3-neovim
 
 This is the recommended way if you want the **latest** updated version. As referred from NeoVim repo's [`BUILD.md` instructions](https://github.com/neovim/neovim/blob/master/BUILD.md):
 
-- Install the build pre-requisites:
+- Install the pre-requisites for building:
 
   ```sh
-  # For Debian/Ubuntu:
+  # For Debian/Ubuntu
   sudo apt-get install ninja-build gettext cmake curl build-essential git
   # For Fedora/RHEL
   sudo dnf -y install ninja-build cmake gcc make gettext curl glibc-gconv-extra git
   ```
 
-- Clone the `neovim` repo in your desired location to obtain the source code. Switch into the latest `stable` or a certain `release-` branch. The maintainers keep updating the `nightly` and `stable` tags periodically so might have to force-fetch them
+- Clone the [neovim repo](https://github.com/neovim/neovim) into your desired location to obtain the source code. Switch into the latest tagged `stable` or a certain `release-` branch. The maintainers keep updating the `nightly` and `stable` tags periodically so you might have to force-fetch them
 
   ```sh
-  # Download source code:
+  # Obtain source code
   cd ~
   git clone https://github.com/neovim/neovim
   cd neovim
-  # See available branches and choose the latest "release-*"
+  # Fetch latest branches/tags and switch into "stable" (or "release-XX")
   git fetch --all --tags --force
-  git branch -a
-  git checkout stable
+  git checkout stable # or release-0.12
   ```
 
 - Build and install the NeoVim binary from that branch's source code:
@@ -176,33 +186,33 @@ This is the recommended way if you want the **latest** updated version. As refer
   # Build step (Release build with Debug-info preserved)
   make CMAKE_BUILD_TYPE=RelWithDebInfo
 
-  # Install step on Debian/Ubuntu:
+  # Install step for Ubuntu/Debian
   cd build && cpack -G DEB && sudo dpkg -i nvim-linux-x86_64.deb
-  # Install step on other distros:
+  # Install step for other distros:
   sudo make install
   ```
 
 ### Upgrading NeoVim from source
 
-Always check [breaking changes](https://neovim.io/doc/user/news/#news-breaking) of current versions before preceeding with the upgrade
+Always check [breaking changes](https://neovim.io/doc/user/news/#news-breaking) of new release before proceeding with the upgrade
 
 - Go into the repo location you had built from. Take pull from GitHub repo to get latest updates in source code:
 
   ```sh
   cd ~/neovim
   git fetch --all --tags --force
-  git checkout stable   # or the "release-" branch
+  git checkout stable   # or the "release-XX" branch
   git pull --ff-only
   ```
 
 - Clean and build project similar to before
 
   ```sh
-  # Clean old build's artifacts:
+  # Clean old build's artifacts
   sudo make distclean
-  # Build step (same as before):
+  # Build step (same as before)
   make CMAKE_BUILD_TYPE=RelWithDebInfo
-  # Install step (same as before):
+  # Install step (same as before)
   cd build && cpack -G DEB && sudo dpkg -i nvim-linux-x86_64.deb  # For Ubuntu/Debian
   sudo make install                                               # For other distros
   ```
@@ -243,3 +253,5 @@ As per the [LazyVim Installation docs](http://www.lazyvim.org/installation):
   ```
 
 - Run `:checkhealth` inside NeoVim to verify plugin and dependency status
+
+> You can refer my NeoVim + LazyVim config files within the `.config/nvim` folder in the config backups

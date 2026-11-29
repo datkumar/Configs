@@ -1,3 +1,7 @@
+@define-color valueGood #9ef0b4;
+@define-color valueModerate #f7b55e;
+@define-color valueBad #fa4428;
+
 * {
     /* `otf-font-awesome` is required to be installed for icons */
     font-family: Jetbrains Mono, Symbols Nerd Font, monospace;
@@ -69,7 +73,7 @@ button:hover {
     padding: 2px 8px;
     margin: 0 5px;
     border-radius: 6px;
-    background-color: transparent;
+    background-color: #333333;
     color: white;
     border: 2px solid rgba(121, 121, 121, 0.65);
 }
@@ -81,7 +85,7 @@ button:hover {
 #workspaces button.focused {
     color: black;
     font-weight: bold;
-    background-color: #e2ff40;
+    background-color: #cdf042;
     box-shadow: inset 0 -3px #d46a9f;
     border: 2px solid rgba(196, 191, 186, 0.856);
 }
@@ -111,7 +115,8 @@ button:hover {
 #mpd,
 #bluetooth,
 #custom-nightlight,
-#custom-brightness {
+#custom-brightness,
+#custom-power {
     padding: 0 3px;
     margin: 0 6px;
     border-radius: 6px;
@@ -154,20 +159,17 @@ label:focus {
 
 #cpu.good,
 #memory.good {
-    color: #08cc6d;
-    /* green */
+    color: @valueGood;
 }
 
 #cpu.moderate,
 #memory.moderate {
-    color: #d8a953;
-    /* yellow */
+    color: @valueModerate;
 }
 
 #cpu.bad,
 #memory.bad {
-    color: #ff5353;
-    /* red */
+    color: @valueBad;
 }
 
 #disk {
@@ -175,11 +177,11 @@ label:focus {
 }
 
 #network {
-    /* background-color: #2980b9; */
+    color: #5eb3eb;
 }
 
 #network.disconnected {
-    /* background-color: #f53c3c; */
+    color: #f53c3c;
 }
 
 #bluetooth {
@@ -225,6 +227,18 @@ label:focus {
 
 #custom-media.custom-vlc {
     /* background-color: #ffa000; */
+}
+
+#custom-power.low {
+    color: @valueGood;
+}
+
+#custom-power.moderate {
+    color: @valueModerate;
+}
+
+#custom-power.high {
+    color: @valueBad;
 }
 
 #temperature {

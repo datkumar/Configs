@@ -18,7 +18,7 @@ set $up k
 set $right l
 #
 # Screen lock command:
-set $screen_lock swaylock -f -i ~/Pictures/Wallpaper/berserk-rest.jpg
+set $screen_lock swaylock -f -i ~/Pictures/Wallpaper/inception-totem.jpg
 
 #
 # Preferred terminal emulator
@@ -64,7 +64,7 @@ smart_borders no_gaps
 # -----------------------------------------
 # You can get the names of your outputs by running: swaymsg -t get_outputs
 #
-output * bg ~/Pictures/Wallpaper/ice-mountain.jpg fill
+output * bg ~/Pictures/Wallpaper/berserk-rest.jpg fill
 
 
 # -----------------------------------------
@@ -147,9 +147,14 @@ bindsym XF86AudioMicMute exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
 ## Laptop backlight Brightness adjust (using brightnessctl, targeting amdgpu_bl1)
 #bindsym XF86MonBrightnessUp exec brightnessctl -d amdgpu_bl1 set +10%
 #bindsym XF86MonBrightnessDown exec brightnessctl -d amdgpu_bl1 set 10%-
+
+
+# SCREENSHOT:
+# Take a screenshot of the entire screen, save it to a file, and copy to clipboard
+bindsym Print exec grim - | tee "$HOME/Pictures/Screenshots/$(date '+%Y-%m-%d-%H-%M-%S').png" | wl-copy --type image/png
 #
-# Take Screenshot and copy it to Clipboard (grim + slurp + wl-clipboard)
-bindsym Print exec grim -g "$(slurp)" - | wl-copy
+# Take a screenshot of a selected area, save it to a file, and copy to clipboard
+bindsym Shift+Print exec grim -g "$(slurp)" - | tee "$HOME/Pictures/Screenshots/$(date '+%Y-%m-%d-%H-%M-%S').png" | wl-copy --type image/png
 
 
 # -----------------------------------------

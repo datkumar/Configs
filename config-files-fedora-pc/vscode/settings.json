@@ -1,20 +1,21 @@
 {
   "telemetry.telemetryLevel": "error",
   // Workbench
+  "workbench.startupEditor": "none",
   "window.titleBarStyle": "custom",
   "window.customTitleBarVisibility": "auto",
-  "workbench.startupEditor": "none",
   "workbench.sideBar.location": "right",
   "workbench.activityBar.location": "default",
   "window.autoDetectColorScheme": true,
   // "workbench.colorTheme": "Bearded Theme Arc Blueberry",
-  "workbench.preferredDarkColorTheme": "Bearded Theme Arc Blueberry",
+  "workbench.preferredDarkColorTheme": "Correia Github+Gruvbox Theme",
   "workbench.preferredLightColorTheme": "Bearded Theme Milkshake Vanilla Banana",
   "workbench.iconTheme": "vscode-icons",
   // Editor
-  "editor.mouseWheelZoom": true,
   "editor.fontFamily": "'0xProto','Symbols Nerd Font',monospace",
   "editor.fontLigatures": true,
+  "editor.linkedEditing": true,
+  "editor.mouseWheelZoom": true,
   "editor.minimap.enabled": false,
   // Terminal
   "terminal.integrated.fontFamily": "'CodeNewRoman Nerd Font Mono', monospace",
@@ -24,65 +25,67 @@
   // Formatting
   "editor.formatOnSave": true,
   "editor.formatOnSaveMode": "file",
+  "editor.detectIndentation": true,
+  "editor.insertSpaces": false,
+  "editor.comments.insertSpace": true,
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "prettier.useEditorConfig": true,
   "prettier.trailingComma": "es5",
-  "editor.detectIndentation": true,
-  "editor.insertSpaces": true,
-  "editor.comments.insertSpace": true,
   // File type specific settings
-  "[properties]": {
-    "editor.defaultFormatter": "foxundermoon.shell-format"
+  "shellformat.path": "/usr/bin/shfmt",
+  "[shellscript][ignore][dotenv][properties]": {
+    "editor.defaultFormatter": "foxundermoon.shell-format",
   },
   "[makefile]": {
-    "editor.insertSpaces": false
+    "editor.insertSpaces": false,
+  },
+  "[lua]": {
+    "editor.defaultFormatter": "sumneko.lua",
   },
   "[c][cpp][makefile]": {
     "editor.defaultFormatter": "ms-vscode.cpptools",
-    "editor.tabSize": 4
+    "editor.tabSize": 4,
   },
+  "C_Cpp.formatting": "clangFormat",
   "C_Cpp.clang_format_style": "file",
   "C_Cpp.clang_format_fallbackStyle": "LLVM",
-  // "C_Cpp.vcFormat.indent.caseLabels": true,
-  // "C_Cpp.vcFormat.indent.preserveComments": true,
-  // "C_Cpp.vcFormat.newLine.closeBraceSameLine.emptyFunction": true,
-  "typescript.updateImportsOnFileMove.enabled": "always",
-  "dart.flutterSdkPath": "/home/kumar/FlutterSdk/flutter",
   "[html]": {
-    "editor.defaultFormatter": "vscode.html-language-features"
+    "editor.defaultFormatter": "vscode.html-language-features",
   },
   "[css]": {
-    "editor.defaultFormatter": "vscode.css-language-features"
+    "editor.defaultFormatter": "vscode.css-language-features",
   },
   "[astro]": {
-    "editor.defaultFormatter": "astro-build.astro-vscode"
-  },
-  "[shellscript][ignore][dotenv]": {
-    "editor.defaultFormatter": "foxundermoon.shell-format"
-  },
-  "[markdown]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
-  "[go]": {
-    "editor.defaultFormatter": "golang.go"
-  },
-  "[snippets]": {
-    "editor.defaultFormatter": "vscode.json-language-features"
+    "editor.defaultFormatter": "astro-build.astro-vscode",
   },
   // Markdown
-  "markdownlint.config": {
-    "no-inline-html": false
+  "[markdown]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
   },
-  "markdown-preview-enhanced.previewTheme": "github-dark.css",
+  "markdown-preview-enhanced.previewTheme": "vscode.css",
   "markdown-preview-enhanced.codeBlockTheme": "github-dark.css",
   "markdown-preview-enhanced.mermaidTheme": "dark",
   "markdown-preview-enhanced.enablePreviewZenMode": true,
-  // Change this based on whether Tailwind/Vanilla-CSS is being used
+  "[go]": {
+    "editor.defaultFormatter": "golang.go",
+  },
+  "[java]": {
+    "editor.defaultFormatter": "redhat.java",
+  },
+  "redhat.telemetry.enabled": false,
+  "dart.flutterSdkPath": "/home/kumar/FlutterSdk/flutter",
+  "js/ts.updateImportsOnFileMove.enabled": "always",
+  "[snippets]": {
+    "editor.defaultFormatter": "vscode.json-language-features",
+  },
+  //
   "files.associations": {
-    // "*.css": "postcss"
+    ".clang-format": "yaml",
+    "_clang-format": "yaml",
+    "*.sh": "shellscript",
   },
   // Projects
-  "projectManager.git.baseFolders": ["~/Desktop/Dev", "~/Desktop/Dev-learn"],
+  "projectManager.git.baseFolders": ["~/Desktop/Dev"],
   "git.autofetch": true,
   "git.autorefresh": true,
   // Custom labels for project files
@@ -93,12 +96,24 @@
     "**/app/**/route.ts": "${dirname} - Endpoint",
     "**/app/**/layout.tsx": "${dirname} - Layout",
     "**/app/**/loading.tsx": "${dirname} - Skeleton",
+    "**/components/**/*.tsx": "${filename} Component",
     // Astro project
-    "**/pages/**/index.astro": "${dirname} - HomePage",
-    "**/pages/**/**.astro": "${dirname} - Page",
+    "**/pages/**/index.astro": "${dirname} - homepage",
+    "**/pages/**/**.astro": "${dirname} - ${filename} page",
     // Folder-wise READMEs
-    "**/README.md": "${dirname} - README"
+    "**/README.md": "${dirname} - README",
   },
+  // Other extensions
   "vsicons.dontShowNewVersionMessage": true,
-  "cSpell.diagnosticLevel": "Hint"
+  "cSpell.diagnosticLevel": "Hint",
+  "workbench.secondarySideBar.defaultVisibility": "hidden",
+  "workbench.browser.showInTitleBar": false,
+  "todo-tree.ripgrep.ripgrep": "/usr/bin/rg",
+  "[python]": {
+    "editor.defaultFormatter": "ms-python.black-formatter",
+  },
+  "chat.titleBar.openInAgentsWindow.enabled": false,
+  "[shellscript]": {
+    "editor.defaultFormatter": "mkhl.shfmt",
+  },
 }
