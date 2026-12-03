@@ -35,7 +35,7 @@ I'm on Fedora where the package manager is `dnf`. You would be installing your d
   dnf info java-latest-openjdk-devel-fastdebug
   ```
 
-<details>
+<details markdown="1>
 <summary>
 Here's my list of packages output for <code>dnf search openjdk</code> (as of Jun 2025):
 </summary>

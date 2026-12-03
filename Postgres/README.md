@@ -80,7 +80,7 @@ Referring the PGDG download page instructions [for Ubuntu/Debian](https://www.po
   sudo systemctl status postgresql-19
   ```
 
-<details>
+<details markdown="1">
 <summary>Expand this to see what the status output should look like</summary>
 
 **Ubuntu** status output:
@@ -142,7 +142,7 @@ Nov 26 15:18:36 fedora-pc systemd[1]: Started postgresql-19.service - PostgreSQL
 
 > You can explore the contents of the various database folder locations such as the data-directory called `PGDATA`, log directory, the `pg_hba.conf` for Host-based Authentication config and much more
 
-<details>
+<details markdown="1">
 <summary>Expand this to see the various contents of your installation</summary>
 
 Below are the **Debian/Ubuntu** installation's locations:
